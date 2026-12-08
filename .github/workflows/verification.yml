@@ -1,0 +1,38 @@
+name: Verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Repository minimum
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Run required checks
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          runner=skills/plan-verification/scripts/verify.mjs
+          if [[ "$EVENT" == pull_request ]]; then
+            node "$runner" run --base "$BASE"
+          else
+            # Initial branch push and manual runs can have no previous revision.
+            if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then BASE=HEAD; fi
+            node "$runner" run --base "$BASE" --release
+          fi

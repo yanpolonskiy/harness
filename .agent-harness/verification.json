@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "checks": {
+    "suite": {
+      "purpose": "Exercise independent skill installation, runtime adapters, routing and verification policy.",
+      "command": ["node", "scripts/required-tests.mjs"]
+    },
+    "distribution-smoke": {
+      "purpose": "Load the published plugin layout and run its verification skill in an unrelated repository.",
+      "command": ["node", "scripts/smoke-distribution.mjs"]
+    }
+  },
+  "baseline": ["suite"],
+  "changes": [
+    {
+      "name": "Package, hooks or CLI",
+      "paths": ["skills/", "adapters/", "hooks/", "scripts/", ".github/", ".claude-plugin/", ".cursor-plugin/"],
+      "required": ["distribution-smoke"]
+    },
+    {
+      "name": "Maintenance and docs",
+      "paths": ["tests/", "docs/", "AGENTS.md", "README.md", "CLAUDE.md"],
+      "required": ["suite"]
+    }
+  ],
+  "release": ["distribution-smoke"]
+}

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "skill": "plan-verification",
+      "any": [
+        "\\b(?:plan|select|define)\\s+(?:the\\s+)?(?:required|mandatory)\\s+verification\\s+(?:checks|floor|policy)\\b",
+        "\\b(?:run|execute|apply)\\s+(?:the\\s+)?(?:repository|project)\\s+verification\\s+policy\\b",
+        "\\b(?:plan|select)\\s+(?:the\\s+)?verification\\s+checks\\s+for\\s+(?:these|the|this)\\s+changes\\b",
+        "(?:спланируй|определи|выбери)\\s+обязательн\\p{L}*\\s+(?:проверки|минимум\\s+проверок|политику\\s+проверок)",
+        "(?:запусти|выполни|примени)\\s+проверки\\s+по\\s+политике\\s+(?:репозитория|проекта)",
+        "\\bplan\\s+verification\\s+for\\s+(?:this|the|these)\\s+(?:change|changes|release)\\b",
+        "(?:спланируй|подбери|выбери)\\s+проверки\\s+для\\s+(?:этих\\s+)?(?:изменений|релиза)",
+        "(?:определи|реши)\\s*,?\\s*что\\s+проверять\\s+и\\s+как"
+      ],
+      "questionAny": [
+        "^which\\s+checks\\s+should\\s+I\\s+run\\s+for\\s+(?:this|the)\\s+(?:diff|change|branch|PR|pull request)\\b",
+        "^what\\s+should\\s+I\\s+run\\s+before\\s+(?:merging|pushing)\\s+(?:this|the)\\s+(?:PR|pull request|branch|change)\\b",
+        "^какие\\s+проверки\\s+нужны\\s+для\\s+(?:этого|текущего)\\s+(?:diff|диффа|изменения|PR|пулл.?реквеста)(?![\\p{L}\\p{N}_])",
+        "^что\\s+(?:прогнать|запустить|проверить)\\s+перед\\s+(?:пушем|слиянием|мержем)\\s+(?:этой|текущей|этого)\\s+(?:ветки|PR|изменения|пулл.?реквеста)(?![\\p{L}\\p{N}_])"
+      ]
+    },
+    {
+      "skill": "agent-brief",
+      "any": [
+        "\\b(?:prepare|write|create)\\s+(?:(?:a|the|scoped|task)\\s+){0,3}brief\\b",
+        "\\bdelegate\\s+.{0,60}\\b(?:task|work)\\b.{0,30}\\b(?:agent|implementer)\\b",
+        "(?:подготовь|напиши|составь)\\s+(?:.{0,30}\\s+)?бриф",
+        "передай\\s+задачу\\s+агенту",
+        "\\bhand\\s+(?:this|the)\\s+.{1,55}?\\s+to\\s+(?:another|an?|the)\\s+agent\\b",
+        "(?:отдай|делегируй)\\s+(?:эту\\s+)?задачу\\s+(?:агенту|исполнителю)"
+      ]
+    },
+    {
+      "skill": "agent-decision",
+      "any": [
+        "\\b(?:record|document)\\s+.{0,40}\\b(?:accepted|approved)\\s+.{0,25}decision\\b",
+        "\\b(?:generate|update|check)\\s+(?:the\\s+)?decision\\s+index\\b",
+        "(?:зафиксируй|запиши|оформи)\\s+(?:принятое\\s+|утверждённое\\s+)?решение",
+        "(?:обнови|проверь|создай)\\s+реестр\\s+решений",
+        "\\brecord\\s+why\\s+(?:we|the team)\\s+(?:chose|selected|adopted)\\b",
+        "(?:зафиксируй|запиши),?\\s+почему\\s+мы\\s+выбрали"
+      ]
+    },
+    {
+      "skill": "agent-review",
+      "any": [
+        "\\breview\\s+.{0,40}\\b(?:implementation|diff|code|pull request)\\b",
+        "\\b(?:perform|run|do)\\s+(?:an?\\s+)?(?:independent\\s+)?(?:code\\s+)?review\\b",
+        "проверь\\s+реализацию\\s+по\\s+критериям",
+        "(?:проведи|сделай|выполни)\\s+(?:независимое\\s+)?ревью"
+      ]
+    },
+    {
+      "skill": "agent-handoff",
+      "any": [
+        "\\b(?:prepare|write|create)\\s+(?:a\\s+)?(?:session\\s+)?handoff\\b",
+        "\\bresume\\s+.{0,35}\\b(?:from|using)\\s+(?:the\\s+)?handoff\\b",
+        "(?:подготовь|составь)\\s+передачу\\s+сессии",
+        "продолжи\\s+задачу\\s+по\\s+передаче",
+        "\\bleave\\s+.{0,30}\\bcontext\\s+for\\s+(?:another|the next)\\s+session\\b",
+        "(?:оставь|сохрани)\\s+контекст\\s+для\\s+(?:новой|следующей)\\s+сессии"
+      ]
+    },
+    {
+      "skill": "solver-discriminator",
+      "any": [
+        "\\bcompare\\s+(?:the\\s+)?architecture\\s+(?:alternatives|options)\\b",
+        "\\b(?:resolve|investigate|analyze)\\s+(?:the\\s+)?specification\\s+(?:contradiction|inconsistency)\\b",
+        "сравни\\s+архитектурные\\s+(?:варианты|альтернативы)",
+        "(?:разбери|разреши)\\s+противоречие\\s+спецификации",
+        "\\bcompare\\s+(?:these|the|our)\\s+(?:migration|design|architecture)\\s+(?:options|alternatives)\\b",
+        "сравни\\s+(?:эти\\s+)?варианты\\s+(?:архитектуры|миграции)"
+      ]
+    },
+    {
+      "skill": "carry-approved-design",
+      "any": [
+        "\\b(?:carry|implement|transfer|apply|bring)\\s+(?:the\\s+)?(?:approved|accepted)\\s+(?:design|layout|mockup|composition|direction)\\b.{0,60}\\b(?:screen|interface|page|app|implementation|production)\\b",
+        "(?:перенеси|примени|внедри)\\s+(?:утвержд[её]нн|согласованн|одобренн)\\p{L}*\\s+(?:макет|дизайн|композицию|направление).{0,60}(?:экран|интерфейс|страниц|приложени)"
+      ]
+    },
+    {
+      "skill": "design-dense-workflows",
+      "any": [
+        "\\b(?:optimize|streamline)\\s+(?:the\\s+)?(?:staff|operator|operational)\\s+(?:queue|workflows?|dashboard|workbench)\\b.{0,60}\\b(?:repeated|repetitive|frequent|populated|high.volume)\\b",
+        "\\b(?:design|create|build)\\s+(?:a\\s+)?dense\\s+(?:operational|staff|operator)\\s+(?:screen|workflow|dashboard)\\b",
+        "(?:упрости|оптимизируй)\\s+(?:очередь\\s+(?:персонала|оператора)|рабочий\\s+экран).{0,60}(?:повторяющ|частых|ежедневн|заполненн)",
+        "(?:спроектируй|создай)\\s+плотн\\p{L}*\\s+(?:операционн\\p{L}*|рабоч\\p{L}*)\\s+экран"
+      ]
+    },
+    {
+      "skill": "verify-preview-parity",
+      "any": [
+        "\\b(?:check|verify|compare)\\s+.{0,70}\\bpreview\\b.{0,45}\\b(?:matches?|with|against|and)\\b.{0,30}\\b(?:published|audience|live)\\b",
+        "(?:проверь|сравни|сверь)[\\s,]+.{0,60}(?:предпросмотр|превью).{0,60}(?:опубликованн|гостев|реальн)"
+      ]
+    },
+    {
+      "skill": "art-direct-interface",
+      "any": [
+        "\\bredesign\\s+.{0,50}\\b(?:interface|website|page|dashboard|app|UI)\\b",
+        "\\b(?:create|propose|explore)\\s+(?:distinctive\\s+)?visual\\s+directions\\b.{0,40}\\b(?:page|interface|website|app|UI)\\b",
+        "(?:переработай|переосмысли|перерисуй)\\s+интерфейс",
+        "(?:предложи|создай|исследуй)\\s+визуальные\\s+направления\\s+для\\s+(?:страницы|интерфейса|сайта|приложения)",
+        "(?:собери|создай|разработай)\\s+макет\\s+(?:.{0,30}\\s+)?экрана",
+        "экран\\s+.{0,30}(?:нейрослоп|безлико|шаблонно).{0,40}(?:добавь\\s+характер|переосмысли|переработай)",
+        "предложи\\s+(?:две|три|несколько|[2-5])\\s+композици[ию]\\s+(?:.{0,25}\\s+)?экрана",
+        "\\b(?:the\\s+)?(?:checkout|login|signup|landing|home)\\s+(?:screen|page)\\s+feels\\s+(?:generic|bland|templated)\\b",
+        "\\b(?:build|create|design)\\s+(?:a\\s+)?distinctive\\s+.{0,50}\\b(?:screen|page|interface|website)\\b",
+        "сделай\\s+экран\\s+не\\s+(?:шаблонным|безликим|типовым)",
+        "\\b(?:screen|layout|mockup|interface|page)\\s+(?:looks?|feels?|is)\\s+(?:too\\s+|like\\s+)?(?:generic|templated|cookie.cutter|interchangeable)\\b",
+        "\\b(?:screen|layout|mockup|interface)\\s+could belong to any\\b",
+        "(?:экран|макет|интерфейс)\\s+(?:выглядит|получился|вышел)\\s+(?:слишком\\s+)?(?:шаблонн|типов|безлик)"
+      ]
+    },
+    {
+      "skill": "agent-task",
+      "any": [
+        "\\bfix\\s+.{0,50}\\b(?:bug|defect|regression|crash|handler|test|API)\\b",
+        "\\bimplement\\s+.{0,40}\\b(?:feature|endpoint|handler|API|behavior)\\b",
+        "исправь\\s+(?:.{0,25}\\s+)?(?:баг|ошибку|регрессию|сбой|API)",
+        "(?:добавь|реализуй)\\s+(?:.{0,25}\\s+)?(?:обработчик|эндпоинт|функциональность)",
+        "\\breproduce\\s+.{0,70}?,\\s*fix\\s+it\\b",
+        "воспроизведи\\s+.{0,55}(?:ошибку|баг|регрессию)"
+      ]
+    }
+  ],
+  "namespace": "agent-harness"
+}

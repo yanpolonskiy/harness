@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "checks": {
+    "static": {"purpose": "Check formatting, lint, types and package boundaries.", "command": ["npm", "run", "verify:static"]},
+    "unit": {"purpose": "Exercise normal behavior, failure cases and bug regressions.", "command": ["npm", "run", "test:unit"]},
+    "generation": {"purpose": "Regenerate clients and fail on tracked or newly generated output drift.", "command": ["npm", "run", "verify:generated"]},
+    "contract": {"purpose": "Send the changed request and response through a real consuming client.", "command": ["npm", "run", "test:contract"]},
+    "database": {"purpose": "Apply migrations to an isolated database with prior data and test constraints and retries.", "command": ["npm", "run", "test:database"]},
+    "ui": {"purpose": "Check affected views at supported widths, with populated, long and empty content and keyboard input.", "command": ["npm", "run", "test:ui"]},
+    "browser": {"purpose": "Complete the critical journey on a running, isolated application with a browser.", "command": ["npm", "run", "test:e2e:required"]},
+    "artifact": {"purpose": "Build and start the distributable artifact in a clean environment and exercise one operation.", "command": ["npm", "run", "smoke:artifact"]}
+  },
+  "baseline": ["static", "unit"],
+  "changes": [
+    {"name": "API contract", "paths": ["contracts/", "src/api/"], "required": ["generation", "contract"]},
+    {"name": "Persistent data", "paths": ["migrations/", "src/db/"], "required": ["database"]},
+    {"name": "User interface", "paths": ["src/ui/"], "required": ["ui", "browser"]},
+    {"name": "Build and packaging", "paths": ["package.json", "package-lock.json", "build/"], "required": ["artifact"]},
+    {"name": "Core behavior and docs", "paths": ["src/core/", "docs/", "README.md"], "required": ["unit"]}
+  ],
+  "release": ["generation", "contract", "database", "ui", "browser", "artifact"]
+}

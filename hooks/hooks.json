@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/skill-router.mjs\" plugin",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

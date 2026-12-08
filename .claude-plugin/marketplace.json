@@ -1,0 +1,16 @@
+{
+  "name": "agent-harness",
+  "owner": {
+    "name": "yanpolonskiy"
+  },
+  "plugins": [
+    {
+      "name": "agent-harness",
+      "source": "./",
+      "description": "Interface art direction and engineering skills with automatic prompt routing"
+    }
+  ],
+  "metadata": {
+    "description": "Interface art direction and engineering skills with automatic prompt routing"
+  }
+}
