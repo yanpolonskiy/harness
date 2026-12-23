@@ -19,3 +19,5 @@ No upstream content was removed or rewritten.
 Copy this entire directory, including its bundled references and scripts.
 
 No companion skills are required. Both branches (UI.md and LOGIC.md) are bundled. Run UI prototypes with the host project's own framework and task runner; logic prototypes produce a standalone HTML file. Git is needed for the upstream capture workflow, with branching and commits subject to the host project's instructions.
+
+Local adaptation for 0.8.0: companion guidance now defers to the receiving project’s mandatory tests and delegation limits.

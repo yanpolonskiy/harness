@@ -316,3 +316,7 @@ Opinionated and brief. Most of these are one line; say the line and the reason a
 ---
 
 Before/after examples and docs for this skill: https://aiforui.dev/skills/mobile-native
+
+## Designing a new screen
+
+Identify platform and navigation conventions, one main action, thumb reach, back behavior and keyboard obstruction. Map first visit, returning use, empty data, partial failure, slow networks and interruption. Let users decline personalization and recover their place. Keep bottom actions above safe areas and reachable with large text. Compare measured layouts on small and large devices. For each device list what was simulated and what was checked on hardware.

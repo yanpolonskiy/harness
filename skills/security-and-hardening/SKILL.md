@@ -219,3 +219,9 @@ After implementing security-relevant code:
 - [ ] LLM/model output validated and encoded before use (if AI features present)
 - [ ] Personal data is classified, minimized to a stated purpose, and has a retention limit
 - [ ] Deletion and export requests work end-to-end (including backups, caches, and analytics copies)
+
+## Review any programming boundary
+
+Before work, identify the actor, assets, capabilities, untrusted inputs, dependencies and trusted enforcement point. Include local files, message handlers, background jobs and build inputs. Consider abuse of an otherwise valid operation by the wrong principal, tenant or process. Check defaults, validation at the receiving boundary, revocation, redaction, logging and failure handling. Keep sensitive data out of examples and optional services.
+
+At completion trace each changed boundary to its enforcement and test evidence. Report concrete risks, impact, location, mitigation and remaining uncertainty. A no-findings result applies only to the reviewed scope. Record missing access or unavailable tests separately.

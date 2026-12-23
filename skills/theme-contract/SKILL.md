@@ -21,3 +21,5 @@ Start with the current product and accepted visual directions. A theme may chang
 Provide the token/mode matrix, intended exceptions, state-and-action parity matrix, rendered comparisons for key screens, known missing evidence, and regression coverage. Separate fixture or static token validation from real-device, browser and accessibility testing. Do not claim functional parity on the basis of screenshots; verify visible controls and actions at the supported behavior boundary.
 
 Use project-specific runners; no design platform is required. A portable [theme matrix example](references/theme-matrix.md) demonstrates independent token and behavior checks.
+
+For dark mode, inventory surface elevations, text, controls, muted and disabled states, outlines, focus, selection, imagery and chart colors. Check foreground contrast over the composited background. Inspect system preference, a saved manual override and the first paint after reload. Keep native controls, browser chrome and overlays consistent. Test both color schemes with enlarged text and reduced motion.

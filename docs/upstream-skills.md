@@ -19,6 +19,7 @@ Each entry retains its local source record and upstream license. For exact distr
 | [`create-prd`](../skills/create-prd/SKILL.md) | [Source](../skills/create-prd/SOURCE.md) | [License](../skills/create-prd/LICENSE) | `9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef` |
 | [`create-verification-skill`](../skills/create-verification-skill/SKILL.md) | [Source](../skills/create-verification-skill/SOURCE.md) | [License](../skills/create-verification-skill/LICENSE) | `200f83121db39557df1aaed3bd11738d6b4f2eff` |
 | [`deprecation-and-migration`](../skills/deprecation-and-migration/SKILL.md) | [Source](../skills/deprecation-and-migration/SOURCE.md) | [License](../skills/deprecation-and-migration/LICENSE) | `702dac3bb2282d8c88c003acb15070e21331cd08` |
+| [`design-system`](../skills/design-system/SKILL.md) | [Source](../skills/design-system/SOURCE.md) | [License](../skills/design-system/LICENSE) | `96cb393334889490f551333ebbc0257852df712e` |
 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | [Source](../skills/diagnosing-bugs/SOURCE.md) | [License](../skills/diagnosing-bugs/LICENSE) | `8b36d4fb2635b3c21998dcd8144439c9e5ba7302` |
 | [`documentation-and-adrs`](../skills/documentation-and-adrs/SKILL.md) | [Source](../skills/documentation-and-adrs/SOURCE.md) | [License](../skills/documentation-and-adrs/LICENSE) | `702dac3bb2282d8c88c003acb15070e21331cd08` |
 | [`domain-driven-design`](../skills/domain-driven-design/SKILL.md) | [Source](../skills/domain-driven-design/SOURCE.md) | [License](../skills/domain-driven-design/LICENSE) | `a060189f9381540537d899f44761ed08e5e7fa53` |
@@ -27,6 +28,7 @@ Each entry retains its local source record and upstream license. For exact distr
 | [`figure-it-out`](../skills/figure-it-out/SKILL.md) | [Source](../skills/figure-it-out/SOURCE.md) | [License](../skills/figure-it-out/LICENSE) | `200f83121db39557df1aaed3bd11738d6b4f2eff` |
 | [`golang-patterns`](../skills/golang-patterns/SKILL.md) | [Source](../skills/golang-patterns/SOURCE.md) | [License](../skills/golang-patterns/LICENSE) | `88e768f5966094ce7ee163d205ce61c0a566ae31` |
 | [`golang-testing`](../skills/golang-testing/SKILL.md) | [Source](../skills/golang-testing/SOURCE.md) | [License](../skills/golang-testing/LICENSE) | `88e768f5966094ce7ee163d205ce61c0a566ae31` |
+| [`hallmark`](../skills/hallmark/SKILL.md) | [Source](../skills/hallmark/SOURCE.md) | [License](../skills/hallmark/LICENSE) | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` |
 | [`how`](../skills/how/SKILL.md) | [Source](../skills/how/SOURCE.md) | [License](../skills/how/LICENSE) | `200f83121db39557df1aaed3bd11738d6b4f2eff` |
 | [`identify-assumptions-new`](../skills/identify-assumptions-new/SKILL.md) | [Source](../skills/identify-assumptions-new/SOURCE.md) | [License](../skills/identify-assumptions-new/LICENSE) | `9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef` |
 | [`improve-codebase-architecture`](../skills/improve-codebase-architecture/SKILL.md) | [Source](../skills/improve-codebase-architecture/SOURCE.md) | [License](../skills/improve-codebase-architecture/LICENSE) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` |

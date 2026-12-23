@@ -19,3 +19,5 @@ No upstream content was removed or rewritten.
 Copy this entire directory, including its bundled references and scripts.
 
 No companion skills are required. DEEPENING.md and DESIGN-IT-TWICE.md are bundled. The optional Design It Twice exercise uses multiple subagents; follow the host project's permissions and concurrency limits. If subagents are unavailable, compare the alternative designs sequentially.
+
+Local adaptation for 0.8.0: companion guidance now defers to the receiving project’s mandatory tests and delegation limits.

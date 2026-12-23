@@ -17,3 +17,9 @@ This is a review method, not permission to run against production. The receiving
 ## Report
 
 For each finding give the scenario, violated property, impact, exact evidence, and remediation or reason for deferral. Mark tested, source-inferred, or unknown independently. Separate adversarial input/exploitation (security review) from accidental concurrency, retries and failure. Say whether the supplied evidence supports acceptance; never equate unit tests or an isolated model with live-system proof.
+
+## Evidence by failure point
+
+For every changed state transition name the invariant, writer, observer, durability boundary and compensation. Try interruption just before and after each commit, lost acknowledgements, stale reads, duplicate deliveries, opposing lock order, queue saturation and dependency recovery. Check deadlines, cancellation, bounded retry, resource release, observability and restore behavior. For each finding give the triggering sequence, location, impact, mitigation and a regression probe. If none are confirmed, say which paths were inspected and what remained untested.
+
+Check how stale a reader may be and which authority enforces the invariant. Budget per-request work and retry amplification under overload. Bound queue growth and recovery time. Trace old and new schemas during a rolling update, including replays from older producers, partial backfills and rollback. Identify the alert, operator action and recovery proof for each irreversible failure.

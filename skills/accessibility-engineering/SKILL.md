@@ -119,3 +119,9 @@ After completing the accessibility workflow:
 - [ ] Dynamic content changes are announced (aria-live)
 - [ ] Page is usable at 200% zoom with no content loss
 - [ ] Touch targets satisfy SC 2.5.8's 24x24 CSS px size-or-spacing requirement or a normative exception (AA); 44x44 is the enhanced AAA target (SC 2.5.5)
+
+## Design before auditing
+
+For a new control define its accessible name, role, value, state, actions, focus order and announcements before choosing a visual treatment. Prefer native components. Map HTML labels and live regions to the platform's own mechanisms, including SwiftUI accessibility labels, values and actions, or Compose semantics, stateDescription and liveRegion. Do not copy ARIA attributes into a native UI.
+
+Provide single-pointer alternatives to dragging. Preserve previously supplied information on multi-step forms. Test reflow at 400% where applicable, text enlargement, visible and unobscured focus, contrast and minimum target size with documented exceptions. Check keyboard navigation and a real screen reader on each target platform. Record any untested platform.

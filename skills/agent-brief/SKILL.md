@@ -35,3 +35,5 @@ Exit code 0 means the context reference passes validation. Exit code 2 means the
 For an independent review, use the exact line `Context: none, reviewer`. Include acceptance criteria, the diff or SHA under review, relevant paths, and actual validation results. Exclude the author's reasoning so the reviewer can assess the result independently.
 
 Without a CLI argument, the same script accepts a hook event as JSON on standard input. Optional runtime integrations live in `adapters/` in the distribution repository. This skill works without them and does not register hooks.
+
+If the receiving project specifies another packet header, path, reviewer exception or preflight command, use its native format and gate throughout. Never run this example gate in place of a stricter local policy.

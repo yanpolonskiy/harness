@@ -85,3 +85,26 @@ test('evidence hook ignores malformed, empty and unrelated events', () => {
     assert.equal(run.stdout + run.stderr, '');
   }
 });
+
+test('workflow requests route in English and Russian without catching adjacent tasks', async () => {
+  const { requestedSkills, pick } = await import('../hooks/skill-intents.mjs');
+  const catalog = JSON.parse(readFileSync(join(root, 'hooks/skill-routing.json'), 'utf8'));
+  const all = new Set(catalog.routes.map(route => route.skill));
+  const route = prompt => pick(requestedSkills(prompt, catalog), all);
+  for (const [id, en, ru, near] of [
+    ["context-engineering","Trim the agent context for a library","Сократи контекст агента для библиотеки","Сократи описание контекста ошибки"],
+    ["product-lens","Validate the product idea for a library","Проверь продуктовую гипотезу для библиотеки","Проверь гипотезу о блокировке"],
+    ["requirements-interview","Interview me about the requirements for a library","Уточни требования по одному вопросу для библиотеки","Переведи требования клиента"],
+    ["event-storming","Run an event storming workshop for a library","Проведи моделирование доменных событий для библиотеки","Исправь обработчик событий"],
+    ["decision-map","Split the plan into tickets for a library","Разбей план на задачи с зависимостями для библиотеки","Разбей массив на части"],
+    ["source-research","Research the API from primary sources for a library","Исследуй API по первоисточникам для библиотеки","Открой описание API"],
+    ["ts-types","Review TypeScript inference for a library","Проверь вывод типов TypeScript для библиотеки","Проверь вывод команды"],
+    ["make-interfaces-feel-better","Polish interaction details for a library","Отполируй состояния элементов интерфейса для библиотеки","Проверь состояние сервера"],
+    ["ui-typography","Audit the UI typography for a library","Проверь типографику интерфейса для библиотеки","Проверь контраст фона"],
+    ["project-index","Update the repository README for a library","Обнови карту проекта для агентов для библиотеки","Обнови карту покрытия"],
+    ["to-spec","Turn this discussion into a specification for a library","Собери спецификацию из обсуждения для библиотеки","Обсудим готовую спецификацию"],
+  ]) {
+    for (const prompt of [en, ru, '$' + id, '/' + id]) assert.ok(route(prompt).includes(id), prompt);
+    for (const prompt of [near, 'Do not ' + en, '«' + ru + '»']) assert.ok(!route(prompt).includes(id), prompt);
+  }
+});

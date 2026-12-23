@@ -239,6 +239,83 @@
         "\\b(?:audit|review|assess)\\s+(?:(?:the|this|our|existing)\\s+){0,2}(?:test suite|tests)\\b.{0,70}\\b(?:duplicates?|redundancy|redundant|coverage gaps?|fragile|low-value)\\b",
         "(?:проведи\\s+аудит|проверь|оцени)\\s+.{0,35}(?:тесты|тестов|тестовую\\s+базу|набор\\s+тестов)(?!\\p{L}).{0,60}(?:дубли|дублировани|избыточн|пробел|хрупк|бесполезн)"
       ]
+    },
+    {
+      "skill": "context-engineering",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:trim|pack|reduce)\\s+(?:the\\s+)?agent\\s+context(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:сократи|упакуй|оптимизируй)\\s+контекст\\s+агента(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "product-lens",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:validate|challenge|test)\\s+(?:the\\s+|this\\s+)?product\\s+(?:idea|hypothesis)(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:проверь|оцени)\\s+продуктовую\\s+(?:идею|гипотезу)(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "requirements-interview",
+      "any": [
+        "(?<![\\p{L}\\p{N}])interview\\s+me\\s+(?:on|about)\\s+(?:the\\s+)?requirements(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:уточни|выясни)\\s+требования\\s+по\\s+одному\\s+вопросу(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "event-storming",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:run|facilitate)\\s+(?:an?\\s+)?event[\\s+-]?storming(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:проведи|организуй)\\s+(?:моделирование\\s+доменных\\s+событий|event[\\s+-]?storming)(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "decision-map",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:split|slice|break\\s+down)\\s+(?:the\\s+|this\\s+)?plan\\s+into\\s+tickets(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:разбей|раздели)\\s+план\\s+на\\s+(?:тикеты|задачи\\s+с\\s+зависимостями)(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "source-research",
+      "any": [
+        "(?<![\\p{L}\\p{N}])research\\s+.{1,60}\\s+(?:using|from)\\s+primary\\s+sources(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:исследуй|изучи)\\s+.{1,60}\\s+по\\s+первоисточникам(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "ts-types",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:review|check)\\s+typescript\\s+(?:type\\s+)?inference(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:проверь|разбери)\\s+вывод\\s+типов\\s+typescript(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "make-interfaces-feel-better",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:polish|refine)\\s+interaction\\s+details(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:отполируй|улучши)\\s+состояния\\s+элементов\\s+интерфейса(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "ui-typography",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:audit|review|fix)\\s+(?:the\\s+)?ui\\s+typography(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:проверь|исправь)\\s+типографику\\s+интерфейса(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "project-index",
+      "any": [
+        "(?<![\\p{L}\\p{N}])(?:write|update|rewrite)\\s+(?:the\\s+|this\\s+)?(?:repository\\s+readme|llms\\.txt|project\\s+readme)(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:обнови|составь)\\s+(?:карту\\s+проекта\\s+для\\s+агентов|readme\\s+проекта)(?![\\p{L}\\p{N}])"
+      ]
+    },
+    {
+      "skill": "to-spec",
+      "any": [
+        "(?<![\\p{L}\\p{N}])turn\\s+(?:this|the)\\s+discussion\\s+into\\s+a\\s+spec(?:ification)?(?![\\p{L}\\p{N}])",
+        "(?<![\\p{L}\\p{N}])(?:собери|составь)\\s+спецификацию\\s+из\\s+обсуждения(?![\\p{L}\\p{N}])"
+      ]
     }
   ],
   "namespace": "agent-harness"

@@ -67,17 +67,17 @@ Node.js 22.16+ for CLIs/tests; Python 3 and Pygments for the comment scanner. In
 
 ## Skill packs
 
-**82 canonical skills** · 10 focused packs · 21 catalog compatibility aliases. Includes 62 sourced upstream skills and 20 Harness-authored skills.
+**95 canonical skills** · 10 focused packs · 44 catalog compatibility aliases. Includes 64 sourced upstream skills and 31 Harness-authored skills.
 
 | Pack | Focus | Skills |
 |---|---|---:|
 | [`core`](docs/skills.md#core) | Engineering contract, decision ownership, review and verification | 7 |
-| [`engineering`](docs/skills.md#engineering) | Architecture, debugging, APIs and maintainability | 13 |
-| [`design`](docs/skills.md#design) | Art direction, interaction quality, accessibility and theme parity | 17 |
+| [`engineering`](docs/skills.md#engineering) | Architecture, debugging, APIs and maintainability | 16 |
+| [`design`](docs/skills.md#design) | Art direction, interaction quality, accessibility and theme parity | 21 |
 | [`advanced-verification`](docs/skills.md#advanced-verification) | Project-specific proof, feature-map drivers and correction | 5 |
 | [`principles`](docs/skills.md#principles) | Opt-in reasoning and engineering principles | 16 |
-| [`agent-workflows`](docs/skills.md#agent-workflows) | Independent investigation, decision log and continuity | 8 |
-| [`product`](docs/skills.md#product) | Product discovery, requirements, domain and navigation | 6 |
+| [`agent-workflows`](docs/skills.md#agent-workflows) | Independent investigation, decision log and continuity | 9 |
+| [`product`](docs/skills.md#product) | Product discovery, requirements, domain and navigation | 11 |
 | [`quality`](docs/skills.md#quality) | Security, reliability, TDD and value-based test review | 4 |
 | [`operations`](docs/skills.md#operations) | Compatible migrations, observability and launch readiness | 3 |
 | [`go-postgres`](docs/skills.md#go-postgres) | Go idioms, tests and PostgreSQL patterns | 3 |
@@ -132,6 +132,17 @@ Codex and Claude Code support optional prompt routing in English and Russian. Th
 | [agent-task](skills/agent-task/SKILL.md) | “Reproduce the lost scroll position, fix it, and show how you verified the return navigation.” |
 | [reliability-review](skills/reliability-review/SKILL.md) | “Review reliability of the payment worker under retries and restart.” |
 | [test-audit](skills/test-audit/SKILL.md) | “Audit this test suite for duplicates and coverage gaps.” |
+| [context-engineering](skills/context-engineering/SKILL.md) | “Trim the agent context.” |
+| [product-lens](skills/product-lens/SKILL.md) | “Validate the product idea.” |
+| [requirements-interview](skills/requirements-interview/SKILL.md) | “Interview me about the requirements.” |
+| [event-storming](skills/event-storming/SKILL.md) | “Run an event storming workshop.” |
+| [decision-map](skills/decision-map/SKILL.md) | “Split the plan into tickets.” |
+| [source-research](skills/source-research/SKILL.md) | “Research the API from primary sources.” |
+| [ts-types](skills/ts-types/SKILL.md) | “Review TypeScript inference.” |
+| [make-interfaces-feel-better](skills/make-interfaces-feel-better/SKILL.md) | “Polish interaction details.” |
+| [ui-typography](skills/ui-typography/SKILL.md) | “Audit the UI typography.” |
+| [project-index](skills/project-index/SKILL.md) | “Update the repository README.” |
+| [to-spec](skills/to-spec/SKILL.md) | “Turn this discussion into a specification.” |
 
 ## Documentation and development
 

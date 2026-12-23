@@ -24,7 +24,7 @@ const manifest = () => ({
 const profile = () => ({ schemaVersion: 1, catalogVersion: 'v1', runtime: 'codex', packs: ['core'], skills: [] });
 const target = '.agents/skills/sample/SKILL.md';
 function workspace(t) {
-  const root = mkdtempSync(join(tmpdir(), 'harness-catalog-'));
+  const root = fs.realpathSync(mkdtempSync(join(tmpdir(), 'harness-catalog-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   return root;
 }
