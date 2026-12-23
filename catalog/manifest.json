@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-catalog.2",
+  "version": "0.6.0-catalog.3",
   "sourceRevision": "490efe35285a2684592c07c5660de2e25f16f414",
   "runtimes": {
     "codex": {
@@ -34,7 +34,9 @@
       "user-story-mapping",
       "blast-radius",
       "technical-writing",
-      "why"
+      "why",
+      "c4-architecture",
+      "improve-codebase-architecture"
     ],
     "design": [
       "accessibility-engineering",
@@ -74,6 +76,14 @@
       "principle-subtract-before-you-add",
       "principle-test-behavior-not-implementation",
       "principle-type-system-discipline"
+    ],
+    "product": [
+      "brainstorm-ideas-existing",
+      "identify-assumptions-new",
+      "create-prd",
+      "information-architecture",
+      "domain-modeling",
+      "domain-driven-design"
     ]
   },
   "entries": [
@@ -266,6 +276,70 @@
       ]
     },
     {
+      "id": "brainstorm-ideas-existing",
+      "source": {
+        "kind": "upstream",
+        "revision": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "a823f9be27660c39cb0cd9b0423a940a5a02fd77"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "d5eb1f87f1410ea976cff6145039ebfedbec07f2"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "c4-architecture",
+      "source": {
+        "kind": "upstream",
+        "revision": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "fc473440ee9ae27aa3d774bcd3888496ef0fad2d"
+        },
+        {
+          "path": "README.md",
+          "blobSha": "4676d1922304de9a567c04eb6123b491b862e815"
+        },
+        {
+          "path": "references/advanced-patterns.md",
+          "blobSha": "1df3e9025e9854eaafab34848e060c421f3fb560"
+        },
+        {
+          "path": "references/c4-syntax.md",
+          "blobSha": "06df42bba8e906cdb1f0b07838b2fb900f2cb544"
+        },
+        {
+          "path": "references/common-mistakes.md",
+          "blobSha": "f7e05c381b64c3a37dc1b864766a4b704f1074cf"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "829ae4bfd260b5a3d7e132e3a40b2beb9d9aa9a4"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "34c10adf4daa8d3201f238bb767d30eda7549174"
+        }
+      ],
+      "aliases": []
+    },
+    {
       "id": "carry-approved-design",
       "source": {
         "kind": "harness-authored",
@@ -369,6 +443,30 @@
         {
           "path": "agents/openai.yaml",
           "blobSha": "5b1f887a9138416870f64ba2fe21602e4a59cfa7"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "create-prd",
+      "source": {
+        "kind": "upstream",
+        "revision": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "b35b7178d26436a72b18e19f62b8f767d197ebd1"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "fcce7a489b2b3e0dcf7d1f57b757f6c6c80971ae"
         }
       ],
       "aliases": []
@@ -514,6 +612,90 @@
       "aliases": []
     },
     {
+      "id": "domain-driven-design",
+      "source": {
+        "kind": "upstream",
+        "revision": "a060189f9381540537d899f44761ed08e5e7fa53",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "9b62238504f0feb80cf3b390f181cef476c60d9e"
+        },
+        {
+          "path": "references/bounded-contexts.md",
+          "blobSha": "767f0f559c0426b1910124ef08890e65f86b0bf4"
+        },
+        {
+          "path": "references/building-blocks.md",
+          "blobSha": "424ceee9857f71b6f9f96ffc5c55a9d17a8ac8f1"
+        },
+        {
+          "path": "references/domain-events.md",
+          "blobSha": "d67e7c32ebcb48e62bbc0a33ec1f13c2ebd7b96e"
+        },
+        {
+          "path": "references/repositories-factories.md",
+          "blobSha": "0ebee60d11f8f913e8df9f0384e073025fe21549"
+        },
+        {
+          "path": "references/strategic-design.md",
+          "blobSha": "a27bfe44f4c18832bd34971d816a01970877f23b"
+        },
+        {
+          "path": "references/ubiquitous-language.md",
+          "blobSha": "c937719959364f80f1c195d1bc90d7636930c4a6"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "4d7242af163d7ec5f55a41bea89aa3a52b67eea1"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "a7dbd014ba89d70dedeb3349170530901e420f26"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "domain-modeling",
+      "source": {
+        "kind": "upstream",
+        "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "ADR-FORMAT.md",
+          "blobSha": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "blobSha": "7f1522d2f11506ee205275ab7c282aa52366ecf6"
+        },
+        {
+          "path": "GLOSSARY-FORMAT.md",
+          "blobSha": "09f5f79d9f625304e51ee93a1940167a582360c1"
+        },
+        {
+          "path": "LICENSE",
+          "blobSha": "f1dd2c09108dde1a5f56097cee8461b3ea834499"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "9b49502a4716dd2187aae2f4d3e63f5c69c7f4a4"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "ca3f847fcee05dc08e1afbeafa337a78aea18f6e"
+        }
+      ],
+      "aliases": []
+    },
+    {
       "id": "extract-design-language",
       "source": {
         "kind": "harness-authored",
@@ -546,6 +728,62 @@
       "aliases": []
     },
     {
+      "id": "identify-assumptions-new",
+      "source": {
+        "kind": "upstream",
+        "revision": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "9acba76dd59e2324dd7095c750c87d69c334cc29"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "5dcd0a4077bd7e8fb6256d63aeebf20a4d6aae3b"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "source": {
+        "kind": "upstream",
+        "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "agents/openai.yaml",
+          "blobSha": "706fdca096da5937fe57875a9154017d50668c42"
+        },
+        {
+          "path": "HTML-REPORT.md",
+          "blobSha": "49d03eeffdb4b25e3e0778835ba3529940808260"
+        },
+        {
+          "path": "LICENSE",
+          "blobSha": "f1dd2c09108dde1a5f56097cee8461b3ea834499"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "7dc42e2bd89a30d956b200ae284c5aba9a727895"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "4af6429b4b31f5a4df8d2c76a9aa783d22677019"
+        }
+      ],
+      "aliases": []
+    },
+    {
       "id": "improve-ui",
       "source": {
         "kind": "upstream",
@@ -569,6 +807,30 @@
         {
           "path": "references/plan-template.md",
           "blobSha": "e08b3dd0b3a3a4c40a3861e0326e1159558ff7b7"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "information-architecture",
+      "source": {
+        "kind": "upstream",
+        "revision": "c259656c76d9758d7ead46b0d2f125cbe84f8665",
+        "documentation": "SOURCE.md",
+        "license": "LICENSE"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "blobSha": "6344dae25cef4a158de59968b08f0e490ad1ab65"
+        },
+        {
+          "path": "SKILL.md",
+          "blobSha": "bbdb4eb13585f64383fdd7849b28f4d477b38ff7"
+        },
+        {
+          "path": "SOURCE.md",
+          "blobSha": "2840aaeba028f62c26fdcfcf179d87094bb0118f"
         }
       ],
       "aliases": []
