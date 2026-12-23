@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-catalog.2",
-  "sourceRevision": "490efe35285a2684592c07c5660de2e25f16f414",
+  "version": "0.6.0-catalog.3",
+  "sourceRevision": "e5d95a26d827f4b847b483eb3c9b5c3a4b50f9eb",
   "runtimes": {
     "codex": {
       "directory": ".agents/skills",
@@ -1195,8 +1195,16 @@
       },
       "files": [
         {
+          "path": "PROJECT-POLICY.md",
+          "blobSha": "8ea99a75120cf93f8f0c514834730634702956fc"
+        },
+        {
           "path": "SKILL.md",
-          "blobSha": "9a7f73abe5f5e80303a7b7421528253194a32c5e"
+          "blobSha": "7f76df0971ed24693727d6a48bd4aeda6517ae0d"
+        },
+        {
+          "path": "scripts/brief.mjs",
+          "blobSha": "ecbea4eec896de0caec1cafe55d570dbe4424345"
         }
       ],
       "aliases": []
