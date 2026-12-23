@@ -1,6 +1,6 @@
-// Read-only catalog and managed-profile planner. Existing installers remain authoritative.
-import { createHash } from 'node:crypto';
-import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+// Versioned catalog planner and explicitly authorized managed skill installation.
+import { createHash, randomUUID } from 'node:crypto';
+import { lstatSync, readFileSync, readdirSync, realpathSync, mkdirSync, openSync, closeSync, writeFileSync, renameSync, linkSync, unlinkSync, rmdirSync, chmodSync } from 'node:fs';
 import { resolve, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -158,19 +158,192 @@ export function plan(m, profile, lock, project) {
   return { schemaVersion: 1, catalogVersion: m.version, runtime: profile.runtime, runtimeCapability: runtime.hooks,
     mode: 'read-only', selected: ids, blocked, operations: operations.sort((a,b) => a.path.localeCompare(b.path, 'en')) };
 }
+const PROFILE = '.agent-harness/profile.json';
+const LOCK = '.agent-harness/catalog-lock.json';
+const MUTEX = '.agent-harness/catalog-apply.lock';
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+function snapshot(root, path, optional = false) {
+  const inspected = inspect(root, path);
+  if (optional && inspected.state === 'missing') return null;
+  check(inspected.state === 'file', path + ': expected regular file');
+  const bytes = readFileSync(join(root, path));
+  check(inspected.blobSha === gitBlobSha(bytes), 'Changed while reading: ' + path);
+  return bytes;
+}
+function projectRoot(path) {
+  const requested = resolve(path);
+  check(stat(requested)?.isDirectory() && !stat(requested).isSymbolicLink(), 'Project must be a real directory');
+  return realpathSync(requested);
+}
+// Include exact bytes of configuration, ownership record and source manifest,
+// rather than relying on a version alone. Bind approval to this project path.
+export function reviewPlan(source, project) {
+  project = projectRoot(project);
+  const manifestBytes = snapshot(source, 'catalog/manifest.json');
+  const manifest = validateManifest(JSON.parse(manifestBytes), source);
+  const profileBytes = snapshot(project, PROFILE);
+  const lockBytes = snapshot(project, LOCK, true);
+  const profile = JSON.parse(profileBytes);
+  const lock = lockBytes === null ? null : JSON.parse(lockBytes);
+  const result = plan(manifest, profile, lock, project);
+  const inputs = { project, manifest: digest(manifestBytes), profile: digest(profileBytes),
+    lock: lockBytes === null ? null : digest(lockBytes) };
+  result.planDigest = digest(JSON.stringify({ inputs, result }));
+  return { result, inputs, manifest, profile, lock, lockBytes, project };
+}
+function sameState(root, path, expected) {
+  const actual = inspect(root, path);
+  const correct = expected === null ? actual.state === 'missing' :
+    actual.state === 'file' && actual.blobSha === expected;
+  check(correct, 'File changed since review: ' + path);
+}
+function directories(root, path, created) {
+  let current = root;
+  for (const part of path.split('/').slice(0, -1)) {
+    current = join(current, part);
+    let info = stat(current);
+    if (info === null) {
+      mkdirSync(current, { mode: 0o755 });
+      created.push(current);
+      info = stat(current);
+    }
+    check(info?.isDirectory() && !info.isSymbolicLink(), 'Unsafe parent: ' + relative(root, current));
+  }
+}
+// Prepare the complete new content in a random exclusive sibling. Never
+// truncate a target in place. Hard-link for create (no overwrite), rename for
+// replacement of an already verified managed file.
+function replace(root, path, bytes, expected, mode, created, onWritten = () => {}) {
+  directories(root, path, created);
+  sameState(root, path, expected);
+  const full = join(root, path);
+  const tmp = join(dirname(full), '.catalog-' + randomUUID() + '.tmp');
+  let staged = false;
+  try {
+    const fd = openSync(tmp, 'wx', 0o600);
+    staged = true;
+    try { writeFileSync(fd, bytes); } finally { closeSync(fd); }
+    chmodSync(tmp, mode);
+    sameState(root, path, expected);
+    if (expected === null) {
+      linkSync(tmp, full);
+      onWritten();
+    } else {
+      renameSync(tmp, full);
+      staged = false;
+      onWritten();
+    }
+  } finally {
+    if (staged) unlinkSync(tmp);
+  }
+}
+function freshMode(root, path) { return stat(join(root, path)).mode & 0o777; }
+export function applyCatalog(source, path, expectedDigest) {
+  check(/^[a-f0-9]{64}$/.test(expectedDigest), 'Apply requires a reviewed SHA-256 plan digest');
+  const project = projectRoot(path);
+  check(project !== realpathSync(source), 'Choose a separate receiving project');
+  // Validate the existing profile parent before touching it. mkdir is atomic
+  // for cooperating processes, and a stale mutex is never broken automatically.
+  snapshot(project, PROFILE);
+  const mutex = join(project, MUTEX);
+  try { mkdirSync(mutex, { mode: 0o700 }); }
+  catch (error) {
+    if (error.code === 'EEXIST') throw new Error('Another apply or stale recovery lock exists: ' + MUTEX);
+    throw error;
+  }
+  const written = [], created = [];
+  let keepMutex = false;
+  try {
+    const { result, inputs, manifest, profile, lock, lockBytes } = reviewPlan(source, project);
+    check(result.planDigest === expectedDigest, 'Stale plan; run plan again and review the changes');
+    check(!result.blocked, 'Blocked catalog plan; no files changed');
+    check(!result.operations.some(op => op.action === 'unmanaged-identical'),
+      'Unmanaged identical file requires a separate reviewed ownership decision; automatic adoption is disabled');
+    const runtime = manifest.runtimes[profile.runtime];
+    const next = { schemaVersion: 1, catalogVersion: manifest.version, runtime: profile.runtime,
+      files: { ...(lock?.files ?? {}) } };
+    const pending = [];
+    for (const op of result.operations) {
+      if (op.action === 'retain-unselected') continue;
+      next.files[op.path] = op.desiredBlobSha;
+      if (op.action === 'unchanged') continue;
+      check(['would-create', 'would-update-managed'].includes(op.action), 'Unexpected catalog operation');
+      const src = 'skills/' + op.path.slice(runtime.directory.length + 1);
+      const bytes = snapshot(source, src);
+      check(gitBlobSha(bytes) === op.desiredBlobSha, 'Source changed since review: ' + src);
+      const old = op.action === 'would-create' ? null : snapshot(project, op.path);
+      check(old === null || gitBlobSha(old) === op.actualBlobSha, 'Target changed since review: ' + op.path);
+      const oldMode = old === null ? null : freshMode(project, op.path);
+      pending.push({ path: op.path, bytes, old, oldMode, desired: op.desiredBlobSha });
+    }
+    next.files = Object.fromEntries(Object.entries(next.files).sort(([a],[b]) => a.localeCompare(b, 'en')));
+    const nextBytes = Buffer.from(JSON.stringify(next, null, 2) + '\n');
+    // All sources and current content gathered before the first mutation.
+    for (const op of pending) {
+      replace(project, op.path, op.bytes, op.old === null ? null : gitBlobSha(op.old),
+        op.oldMode ?? 0o644, created, () => written.push(op));
+    }
+    for (const op of result.operations) {
+      if (op.action !== 'retain-unselected') sameState(project, op.path, op.desiredBlobSha);
+    }
+    check(digest(snapshot(project, PROFILE)) === inputs.profile, 'Profile changed during apply');
+    check(digest(snapshot(source, 'catalog/manifest.json')) === inputs.manifest, 'Manifest changed during apply');
+    const oldLockSha = lockBytes === null ? null : gitBlobSha(lockBytes);
+    sameState(project, LOCK, oldLockSha);
+    const lockChanged = lockBytes === null || !lockBytes.equals(nextBytes);
+    if (lockChanged) {
+      const oldMode = lockBytes === null ? null : freshMode(project, LOCK);
+      replace(project, LOCK, nextBytes, oldLockSha, oldMode ?? 0o644, created,
+        () => written.push({ path: LOCK, old: lockBytes, oldMode, desired: gitBlobSha(nextBytes) }));
+    }
+    return { applied: true, planDigest: expectedDigest, changedFiles: pending.length,
+      lockChanged, runtime: profile.runtime, ownershipLock: LOCK };
+  } catch (error) {
+    const problems = [];
+    // Roll back only our exact result; do not clobber a concurrent edit.
+    for (const op of written.reverse()) {
+      try {
+        sameState(project, op.path, op.desired);
+        if (op.old === null) unlinkSync(join(project, op.path));
+        else replace(project, op.path, op.old, op.desired, op.oldMode, []);
+      } catch (failure) { problems.push(op.path + ': ' + failure.message); }
+    }
+    for (const dir of created.reverse()) {
+      try {
+        const info = stat(dir);
+        if (info?.isDirectory() && !info.isSymbolicLink()) rmdirSync(dir);
+      } catch (failure) {
+        if (!['ENOENT', 'ENOTEMPTY'].includes(failure.code)) problems.push(dir + ': ' + failure.message);
+      }
+    }
+    if (problems.length) {
+      keepMutex = true;
+      throw new Error(error.message + '; incomplete rollback: ' + problems.join('; ') +
+        '; recover explicitly before removing ' + MUTEX);
+    }
+    throw error;
+  } finally {
+    if (!keepMutex) rmdirSync(mutex);
+  }
+}
 function cli(args) {
   const [command, ...rest] = args;
-  check(['inventory', 'validate', 'plan'].includes(command), 'Usage: catalog.mjs inventory|validate|plan [--project <directory>]');
-  const manifest = validateManifest(readJSON(ROOT, 'catalog/manifest.json'), ROOT);
-  if (command !== 'plan') {
+  check(['inventory', 'validate', 'plan', 'apply'].includes(command),
+    'Usage: catalog.mjs inventory|validate|plan --project <directory>|apply --project <directory> --expect-plan <sha256>');
+  if (command === 'inventory' || command === 'validate') {
     check(rest.length === 0, 'Unexpected arguments');
+    const manifest = validateManifest(readJSON(ROOT, 'catalog/manifest.json'), ROOT);
     console.log(JSON.stringify(command === 'inventory' ? manifest : { valid: true, entries: manifest.entries.length,
       catalogVersion: manifest.version }, null, 2)); return;
   }
+  if (command === 'apply') {
+    check(rest.length === 4 && rest[0] === '--project' && rest[2] === '--expect-plan',
+      'apply requires --project <directory> --expect-plan <sha256>');
+    console.log(JSON.stringify(applyCatalog(ROOT, rest[1], rest[3]), null, 2));
+    return;
+  }
   check(rest.length === 2 && rest[0] === '--project', 'plan requires --project <directory>');
-  const project = resolve(rest[1]);
-  const result = plan(manifest, readJSON(project, '.agent-harness/profile.json'),
-    readJSON(project, '.agent-harness/catalog-lock.json', true), project);
+  const { result } = reviewPlan(ROOT, rest[1]);
   console.log(JSON.stringify(result, null, 2));
   if (result.blocked) process.exitCode = 1;
 }

@@ -1,9 +1,13 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { gitBlobSha, validateManifest, selection, plan } from '../scripts/catalog.mjs';
+import { gitBlobSha, validateManifest, selection, plan, reviewPlan, applyCatalog } from '../scripts/catalog.mjs';
 
 const sha = gitBlobSha(Buffer.from('# sample\n'));
 const rev = 'a'.repeat(40);
@@ -124,4 +128,146 @@ test('alias collision is rejected and explicit alias resolves to its canonical s
   m.entries[0].aliases = ['legacy'];
   assert.equal(validateManifest(m, root).entries.length, 1);
   assert.deepEqual(selection(m, { ...profile(), packs: [], skills: ['legacy'] }), ['sample']);
+});
+
+function fixture(t) {
+  const source = workspace(t), root = workspace(t);
+  function setup(content, version) {
+    const m = manifest();
+    m.version = version;
+    m.entries[0].files[0].blobSha = gitBlobSha(Buffer.from(content));
+    put(source, 'skills/sample/SKILL.md', content);
+    put(source, 'catalog/manifest.json', JSON.stringify(m));
+    put(root, '.agent-harness/profile.json', JSON.stringify({ ...profile(), catalogVersion: version }));
+  }
+  setup('# sample\n', 'v1');
+  const reviewed = () => reviewPlan(source, root).result.planDigest;
+  const apply = (digest = reviewed()) => applyCatalog(source, root, digest);
+  return { source, root, setup, reviewed, apply };
+}
+
+test('managed apply creates selected files and ownership; second apply is idempotent', t => {
+  const f = fixture(t);
+  const unselected = '.agents/skills/local/SKILL.md';
+  put(f.root, unselected, '# local');
+  assert.equal(f.apply().changedFiles, 1);
+  assert.equal(readFileSync(join(f.root, target), 'utf8'), '# sample\n');
+  const own = join(f.root, '.agent-harness/catalog-lock.json');
+  assert.deepEqual(JSON.parse(readFileSync(own, 'utf8')).files, { [target]: sha });
+  assert.equal(f.apply().changedFiles, 0);
+  assert.equal(f.apply().lockChanged, false);
+  assert.equal(readFileSync(join(f.root, unselected), 'utf8'), '# local');
+  assert.equal(existsSync(join(f.root, '.agent-harness/catalog-apply.lock')), false);
+});
+test('managed upgrade and unselected files retained', t => {
+  const f = fixture(t);
+  f.apply();
+  f.setup('# new\n', 'v2');
+  assert.equal(f.apply().changedFiles, 1);
+  assert.equal(readFileSync(join(f.root, target), 'utf8'), '# new\n');
+  put(f.root, '.agent-harness/profile.json', JSON.stringify({ ...profile(), catalogVersion: 'v2', packs: [] }));
+  assert.equal(f.apply().changedFiles, 0);
+  assert.equal(readFileSync(join(f.root, target), 'utf8'), '# new\n');
+  assert.ok(JSON.parse(readFileSync(join(f.root, '.agent-harness/catalog-lock.json'), 'utf8')).files[target]);
+});
+test('existing identical unmanaged file, changed unmanaged file, managed drift and missing are refused', t => {
+  const f = fixture(t);
+  put(f.root, target, '# sample\n');
+  assert.throws(() => f.apply(), /automatic adoption is disabled/);
+  assert.equal(existsSync(join(f.root, '.agent-harness/catalog-lock.json')), false);
+  put(f.root, target, '# local');
+  assert.throws(() => f.apply(), /Blocked catalog plan/);
+  rmSync(join(f.root, target));
+  f.apply();
+  put(f.root, target, '# user edit');
+  assert.throws(() => f.apply(), /Blocked catalog plan/);
+  assert.equal(readFileSync(join(f.root, target), 'utf8'), '# user edit');
+  rmSync(join(f.root, target));
+  assert.throws(() => f.apply(), /Blocked catalog plan/);
+  assert.equal(existsSync(join(f.root, target)), false);
+});
+test('exact profile, prior lock, target and manifest are bound to the reviewed digest', t => {
+  const f = fixture(t);
+  let reviewed = f.reviewed();
+  put(f.root, '.agent-harness/profile.json', JSON.stringify(profile()) + '\n');
+  assert.throws(() => f.apply(reviewed), /Stale plan/);
+  reviewed = f.reviewed();
+  put(f.root, target, '# sample\n');
+  assert.throws(() => f.apply(reviewed), /Stale plan/);
+  rmSync(join(f.root, target));
+  reviewed = f.reviewed();
+  const m = JSON.parse(readFileSync(join(f.source, 'catalog/manifest.json'), 'utf8'));
+  put(f.source, 'catalog/manifest.json', JSON.stringify(m) + '\n');
+  assert.throws(() => f.apply(reviewed), /Stale plan/);
+  f.apply();
+  reviewed = f.reviewed();
+  const own = join(f.root, '.agent-harness/catalog-lock.json');
+  writeFileSync(own, readFileSync(own, 'utf8') + '\n');
+  assert.throws(() => f.apply(reviewed), /Stale plan/);
+});
+test('symlink targets and parent and a competing/stale mutex fail without touching outside files', t => {
+  const f = fixture(t), outside = workspace(t);
+  put(outside, 'SKILL.md', '# other');
+  mkdirSync(dirname(join(f.root, target)), { recursive: true });
+  symlinkSync(join(outside, 'SKILL.md'), join(f.root, target));
+  assert.throws(() => f.apply(), /Blocked catalog plan/);
+  rmSync(join(f.root, target));
+  rmSync(join(f.root, '.agents'), { recursive: true });
+  symlinkSync(outside, join(f.root, '.agents'), 'dir');
+  assert.throws(() => f.apply(), /Blocked catalog plan/);
+  assert.equal(readFileSync(join(outside, 'SKILL.md'), 'utf8'), '# other');
+  rmSync(join(f.root, '.agents'));
+  mkdirSync(join(f.root, '.agent-harness/catalog-apply.lock'));
+  assert.throws(() => f.apply(), /Another apply or stale recovery lock/);
+  assert.equal(existsSync(join(f.root, target)), false);
+});
+test('ordinary lock-commit I/O failure rolls back created files, modes and prior ownership', t => {
+  const f = fixture(t);
+  const originalLink = fs.linkSync, originalRename = fs.renameSync;
+  function failLock(real) {
+    return (a, b) => {
+      if (b === join(f.root, '.agent-harness/catalog-lock.json')) throw new Error('simulated lock I/O error');
+      return real(a, b);
+    };
+  }
+  function inject() {
+    fs.linkSync = failLock(originalLink);
+    fs.renameSync = failLock(originalRename);
+    syncBuiltinESMExports();
+  }
+  function reset() {
+    fs.linkSync = originalLink; fs.renameSync = originalRename; syncBuiltinESMExports();
+  }
+  t.after(reset);
+  inject();
+  assert.throws(() => f.apply(), /simulated lock I\/O error/);
+  reset();
+  assert.equal(existsSync(join(f.root, '.agents')), false);
+  assert.equal(existsSync(join(f.root, '.agent-harness/catalog-lock.json')), false);
+  f.apply();
+  const owner = readFileSync(join(f.root, '.agent-harness/catalog-lock.json'), 'utf8');
+  fs.chmodSync(join(f.root, target), 0o640);
+  f.setup('# new\n', 'v2');
+  inject();
+  assert.throws(() => f.apply(), /simulated lock I\/O error/);
+  reset();
+  assert.equal(readFileSync(join(f.root, target), 'utf8'), '# sample\n');
+  assert.equal(fs.statSync(join(f.root, target)).mode & 0o777, 0o640);
+  assert.equal(readFileSync(join(f.root, '.agent-harness/catalog-lock.json'), 'utf8'), owner);
+  assert.equal(existsSync(join(f.root, '.agent-harness/catalog-apply.lock')), false);
+});
+test('real CLI runs local plan/apply in separate receiving repository', t => {
+  const root = workspace(t);
+  execFileSync('git', ['init', '-q', root]);
+  const cli = fileURLToPath(new URL('../scripts/catalog.mjs', import.meta.url));
+  const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args], { encoding: 'utf8' }));
+  const m = run('inventory');
+  put(root, '.agent-harness/profile.json', JSON.stringify({ ...profile(), catalogVersion: m.version, packs: [], skills: ['agent-review'] }));
+  const reviewed = run('plan', '--project', root);
+  assert.match(reviewed.planDigest, /^[a-f0-9]{64}$/);
+  assert.equal(run('apply', '--project', root, '--expect-plan', reviewed.planDigest).applied, true);
+  assert.ok(existsSync(join(root, '.agents/skills/agent-review/SKILL.md')));
+  assert.equal(run('plan', '--project', root).operations.every(op => op.action === 'unchanged'), true);
+  assert.equal(existsSync(join(root, '.agents/hooks.json')), false);
+  assert.equal(existsSync(join(root, 'AGENTS.md')), false);
 });

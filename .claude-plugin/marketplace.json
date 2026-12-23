@@ -7,10 +7,10 @@
     {
       "name": "agent-harness",
       "source": "./",
-      "description": "Interface art direction and engineering skills with automatic prompt routing"
+      "description": "Portable engineering workflows, versioned skill profiles, design and verification for coding agents"
     }
   ],
   "metadata": {
-    "description": "Interface art direction and engineering skills with automatic prompt routing"
+    "description": "Portable engineering workflows, versioned skill profiles, design and verification for coding agents"
   }
 }

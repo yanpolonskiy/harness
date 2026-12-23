@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const router = fileURLToPath(new URL('../hooks/skill-router.mjs', import.meta.url));
-const ids = ['agent-brief', 'agent-task', 'agent-decision', 'agent-review', 'agent-handoff', 'solver-discriminator', 'art-direct-interface', 'carry-approved-design', 'design-dense-workflows', 'verify-preview-parity', 'plan-verification', 'delete-comment', 'extract-design-language', 'refine-design', 'critique-interface', 'harden-interface', 'improve-ui', 'web-design-guidelines'];
+const ids = ['agent-brief', 'agent-task', 'agent-decision', 'agent-review', 'agent-handoff', 'solver-discriminator', 'art-direct-interface', 'carry-approved-design', 'design-dense-workflows', 'verify-preview-parity', 'plan-verification', 'delete-comment', 'extract-design-language', 'refine-design', 'critique-interface', 'harden-interface', 'improve-ui', 'web-design-guidelines', 'click-state-audit', 'theme-contract', 'reliability-review', 'test-audit'];
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'harness router project '));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -30,6 +30,11 @@ function invoke(root, prompt, { runtime = 'codex', input = {}, env = {} } = {}) 
   return out.stdout ? JSON.parse(out.stdout).hookSpecificOutput : null;
 }
 const cases = {
+  'click-state-audit': ['Audit the click state sequences for stale responses.', 'Trace click paths for lost state.', 'Проверь последовательности кликов на потерю состояния.'],
+  'theme-contract': ['Audit theme token and behavioral parity.', 'Design a multi-theme token contract.', 'Проверь функциональный паритет всех тем.', 'Составь контракт токенов для всех тем.'],
+  'reliability-review': ["Review reliability of the payment worker under retries and restart.", "Проверь надёжность обработчика при повторной доставке и перезапуске."],
+  'test-audit': ["Audit this test suite for duplicates and coverage gaps.", "Проверь набор тестов на дубли и пробелы."],
+
   'extract-design-language': [
     'Extract the design language from these screenshots.',
     'Derive a visual style from the reference image.',
@@ -151,7 +156,7 @@ test('negative, quoted, unrelated and merely explanatory prompts do not activate
   const root = fixture(t);
   ids.forEach(id => addSkill(root, id));
   for (const prompt of [
-    'What is a task brief?', 'Explain what agent-review does', 'What is the design of HTTP?',
+    'Audit this test report for duplicate log lines.', 'Review reliability of my headphones.', 'Проверь тестовый отчёт на дубли строк.', 'Проверь надёжность крепления полки.', 'A click sequence has three steps.', 'Explain dark theme tokens.', 'Do not audit click state sequences.', 'What is a task brief?', 'Explain what agent-review does', 'What is the design of HTTP?',
     'The website redesign is complete.', 'I reviewed the code yesterday.', 'Спасибо',
     'Не исправляй баг, только объясни причину', 'Do not redesign the website interface',
     'Не оптимизируй рабочий экран для частых операций.',

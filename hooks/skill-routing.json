@@ -208,6 +208,37 @@
         "(?:удали|убери|разбери|проверь|классифицируй)\\s+(?:(?:все|лишние|устаревшие|избыточные|существующие)\\s+){0,3}комментарии\\s+(?:из\\s+кода|в\\s+коде)",
         "\\btake a look at every code comment in\\s"
       ]
+    },
+    {
+      "skill": "click-state-audit",
+      "any": [
+        "\\baudit\\s+(?:the\\s+)?(?:click|interaction|touch)\\s+(?:state\\s+)?sequences?\\b",
+        "\\btrace\\s+(?:the\\s+)?click\\s+(?:paths?|sequences?)\\s+for\\s+(?:stale|lost|overwritten)\\s+state\\b",
+        "(?:проверь|проаудируй|протрассируй)\\s+(?:все\\s+)?последовательност\\p{L}*\\s+(?:кликов|нажатий)\\s+(?:на\\s+|по\\s+)?(?:потер\\p{L}*|устаревш\\p{L}*|перезапис\\p{L}*)\\s+состояни\\p{L}*"
+      ]
+    },
+    {
+      "skill": "theme-contract",
+      "any": [
+        "\\baudit\\s+(?:the\\s+)?theme\\s+(?:token\\s+and\\s+)?(?:behavioral\\s+)?parity\\b",
+        "\\bdesign\\s+(?:a\\s+)?multi-theme\\s+token\\s+contract\\b",
+        "(?:проверь|обеспечь)\\s+(?:функциональн\\p{L}*\\s+)?паритет\\s+(?:всех\\s+)?тем\\p{L}*",
+        "(?:спроектируй|составь)\\s+контракт\\s+токенов\\s+(?:для\\s+)?(?:всех\\s+)?тем\\p{L}*"
+      ]
+    },
+    {
+      "skill": "reliability-review",
+      "any": [
+        "\\b(?:audit|review|assess)\\s+.{0,55}\\b(?:reliability|failure handling)\\b.{0,65}\\b(?:retries|retry|timeouts?|restarts?|concurrency|idempotency|duplicate delivery|outage)\\b",
+        "(?:проведи\\s+аудит|проверь|оцени)\\s+.{0,45}(?:надёжност|надежност|обработк[ау]\\s+сбоев)\\p{L}*.{0,70}(?:повтор|тайм[ -]?аут|перезапуск|конкурентн|гонк|идемпотент|дублиров)"
+      ]
+    },
+    {
+      "skill": "test-audit",
+      "any": [
+        "\\b(?:audit|review|assess)\\s+(?:(?:the|this|our|existing)\\s+){0,2}(?:test suite|tests)\\b.{0,70}\\b(?:duplicates?|redundancy|redundant|coverage gaps?|fragile|low-value)\\b",
+        "(?:проведи\\s+аудит|проверь|оцени)\\s+.{0,35}(?:тесты|тестов|тестовую\\s+базу|набор\\s+тестов)(?!\\p{L}).{0,60}(?:дубли|дублировани|избыточн|пробел|хрупк|бесполезн)"
+      ]
     }
   ],
   "namespace": "agent-harness"

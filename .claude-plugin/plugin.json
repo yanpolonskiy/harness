@@ -1,7 +1,7 @@
 {
   "name": "agent-harness",
-  "version": "0.6.0",
-  "description": "Interface art direction and engineering skills with automatic prompt routing",
+  "version": "0.7.0",
+  "description": "Portable engineering workflows, versioned skill profiles, design and verification for coding agents",
   "author": {
     "name": "yanpolonskiy"
   }
