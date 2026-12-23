@@ -58,3 +58,7 @@ The bundled read-only tool can validate a shared JSON brief and a completed solv
 - `node scripts/brief.mjs b common.json completed-a.json`
 
 See [PROJECT-POLICY.md](PROJECT-POLICY.md) for the minimal contract and examples. This checks structure, separation, and distinct option/scenario text, not the truth of evidence, authorization, or actual independence. The method can also be followed manually without Node or the tool.
+
+## Challenge an in-progress claim
+
+Before committing to a costly assumption, isolate the smallest decision and its acceptance criterion. State the falsifiable claim in the coordinator's notes. Give A only the neutral problem and primary evidence. Have B try to disprove the resulting claim with a concrete counterexample after independently checking the contract. During synthesis record which assumption changed, the surviving evidence and the next discriminating check. If the task is only a single adversarial check, label it accordingly instead of claiming a complete two-role run.

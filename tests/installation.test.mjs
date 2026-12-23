@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { symlinkSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, symlinkSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,4 +48,12 @@ test('both CLIs run through installed skill directory symlinks', t => {
   assert.equal(run('agent-brief/scripts/agent-gate.mjs', 'work/briefs/missing.md').status, 2);
   assert.equal(run('agent-decision/scripts/decisions.mjs', 'index', '--write').status, 0);
   assert.match(readFileSync(join(cwd, 'docs/decisions.md'), 'utf8'), /Decision index/);
+});
+
+test('Codex metadata does not declare dependencies as an array', () => {
+  const skills = fileURLToPath(new URL('../skills/', import.meta.url));
+  for (const id of readdirSync(skills)) {
+    const file = join(skills, id, 'agents/openai.yaml');
+    if (existsSync(file)) assert.doesNotMatch(readFileSync(file, 'utf8'), /^dependencies:\s*\[/m, id);
+  }
 });

@@ -1291,11 +1291,11 @@
         },
         {
           "path": "SOURCE.md",
-          "blobSha": "b0ba6da1ec0e9703310f0d4768c746d7c7299c61"
+          "blobSha": "cb2398d710af8b6d08bda8044863def54170d3d9"
         },
         {
           "path": "agents/openai.yaml",
-          "blobSha": "559441fa41d60f33d67f7d5a78613ee72989bf30"
+          "blobSha": "8a776493a02b013f81d7e90ac663a569667abb1b"
         },
         {
           "path": "references/anatomy.md",
@@ -2992,7 +2992,7 @@
         },
         {
           "path": "SKILL.md",
-          "blobSha": "7f76df0971ed24693727d6a48bd4aeda6517ae0d"
+          "blobSha": "9ec22859dc9f321a5f49b2a3859580b7e5124295"
         },
         {
           "path": "scripts/brief.mjs",
