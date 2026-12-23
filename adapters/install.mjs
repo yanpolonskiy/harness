@@ -56,6 +56,9 @@ try {
   config.hooks = hooks;
   const files = [
     ['agent-gate.mjs', join(source, '../skills/agent-brief/scripts/agent-gate.mjs')],
+    ['evidence.mjs', join(source, '../hooks/evidence.mjs')],
+    ['evidence.md', join(source, '../hooks/evidence.md')],
+    ['skill-intents.mjs', join(source, '../hooks/skill-intents.mjs')],
     ['skill-router.mjs', join(source, '../hooks/skill-router.mjs')],
     ['skill-routing.json', join(source, '../hooks/skill-routing.json')],
   ];

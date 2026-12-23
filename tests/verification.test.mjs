@@ -165,3 +165,63 @@ test('argv values are passed literally without shell interpolation', t => {
   assert.throws(() => readFileSync(join(root, 'INJECTED')));
   assert.throws(() => readFileSync(join(root, 'ALSO_INJECTED')));
 });
+
+function externalReceipt(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'verification receipt '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return join(dir, 'receipt.json');
+}
+test('clean receipt identifies exact candidate, policy, scope and outcome; stale or narrower proof rejected', t => {
+  const root = fixture(t);
+  const receipt = externalReceipt(t);
+  const run = invoke(root, ['run', '--base', 'HEAD', '--release', '--receipt', receipt]);
+  assert.equal(run.status, 0, run.stderr);
+  const saved = JSON.parse(readFileSync(receipt, 'utf8'));
+  assert.equal(saved.identity.candidate.sha, git(root, 'rev-parse', 'HEAD'));
+  assert.equal(saved.identity.candidate.tree, git(root, 'rev-parse', 'HEAD^{tree}'));
+  assert.equal(saved.status, 'passed');
+  const verify = ['verify-receipt', '--base', 'HEAD', '--release', '--receipt', receipt];
+  assert.equal(invoke(root, verify).status, 0);
+  assert.notEqual(invoke(root, [...verify, '--add', 'extra']).status, 0);
+  assert.notEqual(invoke(root, ['run', '--base', 'HEAD', '--release', '--receipt', receipt]).status, 0);
+  writeFileSync(join(root, 'src/client/ui.txt'), 'dirty');
+  assert.notEqual(invoke(root, verify).status, 0);
+  git(root, 'add', '--all'); git(root, 'commit', '-qm', 'change');
+  assert.notEqual(invoke(root, verify).status, 0);
+});
+test('dirty candidate and in-worktree receipt destination cannot create passing receipt', t => {
+  const root = fixture(t);
+  const receipt = externalReceipt(t);
+  assert.notEqual(invoke(root, ['run', '--base', 'HEAD', '--receipt', join(root, 'receipt.json')]).status, 0);
+  assert.throws(() => readFileSync(join(root, 'receipt.json')));
+  writeFileSync(join(root, 'src/client/ui.txt'), 'dirty');
+  assert.notEqual(invoke(root, ['run', '--base', 'HEAD', '--receipt', receipt]).status, 0);
+  assert.throws(() => readFileSync(receipt));
+});
+test('candidate modified during verification produces incomplete receipt', t => {
+  const config = policy();
+  config.checks.floor.command = [process.execPath, '-e', "require('node:fs').writeFileSync('docs/guide.md', 'changed')"];
+  const root = fixture(t, config);
+  const receipt = externalReceipt(t);
+  const out = invoke(root, ['run', '--base', 'HEAD', '--receipt', receipt]);
+  assert.notEqual(out.status, 0);
+  assert.equal(JSON.parse(readFileSync(receipt, 'utf8')).status, 'incomplete');
+  git(root, 'restore', 'docs/guide.md');
+  assert.notEqual(invoke(root, ['verify-receipt', '--base', 'HEAD', '--receipt', receipt]).status, 0);
+});
+test('required fresh report rejects missing, stale, zero, failed and skipped tests; positive counts pass', t => {
+  for (const [counts, expected] of [[null,'blocked'], [{passed:0,failed:0,skipped:0},'failed'], [{passed:1,failed:1,skipped:0},'failed'], [{passed:1,failed:0,skipped:1},'skipped'], [{passed:1,failed:0,skipped:0},'passed']]) {
+    const config = policy();
+    config.checks.floor.requireTests = true;
+    config.checks.floor.command = [process.execPath, '-e', counts === null ? '' :
+      "require('node:fs').writeFileSync(process.env.AGENT_HARNESS_CHECK_REPORT, process.argv[1])",
+      ...(counts === null ? [] : [JSON.stringify(counts)])];
+    const root = fixture(t, config);
+    const receipt = externalReceipt(t);
+    const out = invoke(root, ['run', '--base', 'HEAD', '--receipt', receipt]);
+    assert.deepEqual(statuses(out), [[expected,'floor']], out.stderr);
+    assert.equal(out.status === 0, expected === 'passed');
+    const check = invoke(root, ['verify-receipt', '--base', 'HEAD', '--receipt', receipt]);
+    assert.equal(check.status === 0, expected === 'passed');
+  }
+});

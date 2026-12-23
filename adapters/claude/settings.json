@@ -19,6 +19,14 @@
             "command": "cd \"$(git rev-parse --show-toplevel)\" && node \".claude/agent-harness/skill-router.mjs\" claude"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && node \".claude/agent-harness/evidence.mjs\""
+          }
+        ]
       }
     ]
   }

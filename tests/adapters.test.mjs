@@ -143,3 +143,25 @@ for (const kind of ['codex', 'claude']) {
     assert.equal(readFileSync(configFile(kind, root), 'utf8'), before);
   });
 }
+
+for (const kind of ['codex', 'claude']) {
+  test(`${kind}: factual claims policy reaches ordinary prompts once without selecting a skill`, t => {
+    const root = fixture(t);
+    for (let i = 0; i < 2; i++) {
+      const result = install(kind, root);
+      assert.equal(result.status, 0, result.stderr);
+    }
+    const hooks = readConfig(kind, root).hooks.UserPromptSubmit.flatMap(group => group.hooks);
+    const contexts = hooks.flatMap(({ command }) => {
+      const result = invoke(root, command, { hook_event_name: 'UserPromptSubmit', prompt: 'Что сейчас на сервере? private-canary' });
+      assert.equal(result.status, 0, result.stderr);
+      assert.doesNotMatch(result.stdout + result.stderr, /private-canary/);
+      return result.stdout ? [JSON.parse(result.stdout).hookSpecificOutput.additionalContext] : [];
+    });
+    assert.equal(contexts.length, 1, 'Expected one evidence policy for an ordinary prompt');
+    assert.match(contexts[0], /every factual claim/i);
+    assert.match(contexts[0], /link/i);
+    assert.match(contexts[0], /unverified/i);
+    assert.doesNotMatch(contexts[0], /Installed skill:/);
+  });
+}

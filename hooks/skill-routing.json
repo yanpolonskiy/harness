@@ -43,12 +43,84 @@
       ]
     },
     {
+      "skill": "extract-design-language",
+      "any": [
+        "\\b(?:extract|derive|study|analy[sz]e|capture)\\s+(?:(?:the|a|this|its)\\s+)?(?:design language|visual (?:style|language)|style guide|style)(?!\\s+of\\s+(?:code|writing))\\b.{0,55}\\b(?:references?|screenshots?|mockups?|images?|posters?|website|video)\\b",
+        "(?:изучи|разбери|извлеки|вытащи|сними|определи|собери|возьми|перенеси)\\s+(?:(?:визуальный|фирменный)\\s+)?(?:стиль(?!\\s+(?:кода|программирования|текста|письма))|дизайн[- ]язык|визуальный язык|палитру|тему).{0,45}(?:референс|скриншот|скрин[аоуы]|образц|постер|фотографи|картинк|макет)",
+        "(?:разбери|изучи|проанализируй)\\s+(?:эт[иоу]\\s+)?(?:референс|скриншот)\\p{L}*.{0,45}(?:стил[ьяю]|типографик|палитр|композици|визуальн\\p{L}* язык)"
+      ]
+    },
+    {
+      "skill": "refine-design",
+      "any": [
+        "\\b(?:refine|polish|fine[- ]tune|touch up)\\s+(?:(?:an?|the|this|our|existing|approved|current)\\s+){0,3}(?:[\\w-]+\\s+){0,2}(?:mockup|screen|layout|interface|visual design|UI|design concept|design(?!(?: system| document| review| pattern| token)))\\b",
+        "(?:поправь|улучши|доработай|дополируй|отполируй|подправь|дошлифуй|отретушируй|точечно поправь)\\s+(?:этот\\s+|только\\s+|текущий\\s+|утвержд[ёе]нный\\s+)?(?:макет|экран|дизайн(?![- ]систем)|интерфейс|композици)",
+        "(?:точечно\\s+)?(?:поправь|измени|подправь|исправь)\\s+(?:только\\s+)?(?:типографику|свет|зерно|текстуру|отступы|кадрирование|контраст|шрифт).{0,32}(?:макет|экране|интерфейс|дизайн)",
+        "(?:на|в)\\s+(?:этом\\s+)?(?:макете|дизайне|экране|интерфейсе)\\s+(?:поправь|измени|исправь|доработай)\\s+только\\s+",
+        "(?:проверь|сверь|найди).{0,55}дизайн[- ]систем\\p{L}*.{0,22}(?:исправь|поправь|устрани)",
+        "\\b(?:audit|check|find)\\b.{0,50}\\bdesign[- ]system drift\\b.{0,24}\\b(?:fix|resolve|correct)\\b"
+      ]
+    },
+    {
+      "skill": "harden-interface",
+      "any": [
+        "\\b(?:harden|check|test|verify|stress[- ]test|exercise)\\s+.{0,43}\\b(?:form|screen|interface|UI|dialog|checkout|input|page|modal)\\b.{0,50}\\b(?:edge cases?|offline|slow (?:network|connection)|(?:network|connection) (?:drops?|fails?|disconnects?|loss|failures?|errors?|timeouts?)|retries|(?:double|duplicate|repeated) (?:submissions?|clicks?|taps?)|long (?:text|strings?|labels?|names?)|empty states?|text overflow|lost focus)\\b",
+        "(?:проверь|протестируй|доработай|исправь|защити)[\\s,]+.{0,42}(?:форм[ауые]|экран|интерфейс|диалог|кнопк|страниц|модалк|поле ввода|чекаут).{0,48}(?:(?:сеть|интернет|связь)\\s+(?:оборв|пропад|отвал|исчез|отключ)|(?:сбо[яеий]|обрыв|потер|ошибк|отключени|медленн|плох)\\p{L}*\\s+(?:сет|интернет|связ)|без\\s+(?:сет|интернет|связ)|офф?лайн|тайм[ -]?аут|повторн\\p{L}*\\s+(?:отправ|нажат)|двойн\\p{L}*\\s+(?:клик|тап|нажат)|длинн\\p{L}*\\s+(?:строк|текст|имен|назван|подпис)|крайн\\p{L}*\\s+(?:состояни|случа)|пуст\\p{L}*\\s+состояни|потер\\p{L}*\\s+фокуса)"
+      ],
+      "exclude": [
+        "\\b(?:TypeScript|API|Java|Go)\\s+interface\\b|\\binterface\\s+(?:definition|type)\\b"
+      ],
+      "conditionAny": [
+        "^(?:test|check|verify)\\s+.{0,43}\\b(?:form|screen|interface|UI|dialog|checkout|input|page|modal)\\b.{0,44}\\bif\\s+(?:the\\s+)?(?:network|connection)\\s+(?:drops|fails|disconnects)\\b(?:\\s+(?:while|during|on)\\s+(?:the\\s+)?(?:saving|loading|sending|submitting|submission|submit|save|checkout))?$",
+        "^(?:проверь|протестируй)[\\s,]+.{0,42}(?:форм[ауые]|экран|интерфейс|диалог|кнопк|страниц|модалк|чекаут).{0,35}если\\s+(?:сеть|интернет|связь)\\s+(?:оборв|пропад|отвал|исчез|отключ)\\p{L}*(?:\\s+(?:во время|при)\\s+(?:сохранени[ия]|загрузк[ие]|отправк[ие]|оплат[ые]|бронировани[ия]))?$"
+      ]
+    },
+    {
+      "skill": "improve-ui",
+      "any": [
+        "\\b(?:audit|check|investigate|find|identify)\\s+.{0,58}\\b(?:design[- ]system (?:drift|inconsistencies|violations)|deviations from (?:the )?design system)\\b",
+        "(?:проверь|найди|выяви|определи|покажи)[\\s,]+.{0,55}(?:расходится|расходятся|расхождени\\p{L}*|отклонени\\p{L}*|несоответстви\\p{L}*)\\s+(?:(?:с|со|от)\\s+)?дизайн[- ]систем",
+        "(?:проверь|сверь)\\s+(?:форму|экран|макет|интерфейс|страницу|компонент)\\p{L}*.{0,35}\\s+(?:на соответствие|с)\\s+дизайн[- ]систем"
+      ],
+      "exclude": [
+        "\\b(?:fix|implement|correct|resolve|apply|refine)\\b|(?:исправь|поправь|внедри|примени|устрани|доработай)",
+        "[$/](?:agent-harness:)?refine-design"
+      ]
+    },
+    {
+      "skill": "web-design-guidelines",
+      "any": [
+        "\\b(?:audit|check|review|verify)\\s+.{0,55}\\b(?:web (?:interface|design) guidelines|Vercel(?:'s)? (?:UI|accessibility|design) guidelines|UI code for accessibility)\\b",
+        "\\b(?:audit|check|review)\\s+(?:the\\s+)?accessibility\\s+of\\s+.{0,30}\\b(?:form|page|screen|dialog|interface|button|UI|component)\\b",
+        "(?:проверь|сверь|сделай ревью|проведи аудит)\\s+(?:.{0,25}(?:код|интерфейс|компонент|сайт|страниц|форму|экран|ui|вёрстк|верстк).{0,30}|по\\s+)(?:правилам|гайдлайнам|рекомендациям)\\s+vercel",
+        "(?:проверь доступность|(?:сделай|проведи|выполни)\\s+(?:ревью|аудит)\\s+доступности)\\s+(?:формы|страницы|интерфейса|экрана|компонента|кнопки|диалога|сайта)",
+        "(?:проверь|протестируй)\\s+(?:ui|интерфейс|экран|сайт|форму|компонент).{0,28}\\s+на доступность"
+      ]
+    },
+    {
+      "skill": "critique-interface",
+      "any": [
+        "\\b(?:critique|evaluate|audit|review|assess)\\s+(?:(?:the|this|our|my|an?)\\s+)?(?:UX|user experience|usability|interface(?!\\s+(?:definition|type|in TypeScript|of the API))|UI design|(?:[\\w-]+\\s+){0,2}(?:user flow|checkout flow|onboarding flow|screen design|mockup))\\b",
+        "\\b(?:run|do|perform)\\s+(?:an?\\s+)?(?:UX|usability|user experience)\\s+(?:review|audit|critique)\\b",
+        "\\bcompare\\s+.{0,35}\\b(?:mockups?|designs?|layouts?)\\b.{0,25}\\b(?:against|with|to)\\s+(?:the\\s+)?reference\\b",
+        "(?:проведи|сделай|выполни|дай|устрой)\\s+(?:(?:ux|юзабилити|юикс)[- ](?:аудит|ревью|разбор)|(?:ревью|аудит|разбор|критику)\\s+(?:ux|юзабилити|дизайна|интерфейса|макета|экрана))",
+        "(?:оцени|проверь|разбери|раскритикуй)\\s+(?:ux|юзабилити|удобство\\s+(?:интерфейса|экрана|формы|страницы|приложения)|дизайн\\s+(?:экрана|формы|страницы|приложения))",
+        "(?:сравни|сверь)\\s+.{0,35}(?:макет|дизайн|экран|интерфейс).{0,30}с\\s+(?:этим\\s+)?референсом",
+        "\\b(?:review|critique|assess|evaluate)\\s+(?:(?:the|my|this|our|an?)\\s+)?(?:UI(?!\\s+(?:code|implementation|guidelines))|(?:[\\w-]+\\s+){0,2}screen)\\b",
+        "(?:оцени|проанализируй|раскритикуй)\\s+(?:этот\\s+)?(?:макет|экран|интерфейс|дизайн\\s+(?:карточки|мобильного приложения))"
+      ],
+      "exclude": [
+        "\\bdesign[- ]system drift\\b",
+        "\\b(?:TypeScript|API|Java|Go)\\s+interface\\b"
+      ]
+    },
+    {
       "skill": "agent-review",
       "any": [
         "\\breview\\s+.{0,40}\\b(?:implementation|diff|code|pull request)\\b",
         "\\b(?:perform|run|do)\\s+(?:an?\\s+)?(?:independent\\s+)?(?:code\\s+)?review\\b",
         "проверь\\s+реализацию\\s+по\\s+критериям",
-        "(?:проведи|сделай|выполни)\\s+(?:независимое\\s+)?ревью"
+        "(?:проведи|сделай|выполни)\\s+(?:независимое\\s+)?ревью(?!\\s+(?:доступности|ux|юзабилити|дизайна|макета|экрана|интерфейса))"
       ]
     },
     {
@@ -86,7 +158,8 @@
         "\\b(?:optimize|streamline)\\s+(?:the\\s+)?(?:staff|operator|operational)\\s+(?:queue|workflows?|dashboard|workbench)\\b.{0,60}\\b(?:repeated|repetitive|frequent|populated|high.volume)\\b",
         "\\b(?:design|create|build)\\s+(?:a\\s+)?dense\\s+(?:operational|staff|operator)\\s+(?:screen|workflow|dashboard)\\b",
         "(?:упрости|оптимизируй)\\s+(?:очередь\\s+(?:персонала|оператора)|рабочий\\s+экран).{0,60}(?:повторяющ|частых|ежедневн|заполненн)",
-        "(?:спроектируй|создай)\\s+плотн\\p{L}*\\s+(?:операционн\\p{L}*|рабоч\\p{L}*)\\s+экран"
+        "(?:спроектируй|создай)\\s+плотн\\p{L}*\\s+(?:операционн\\p{L}*|рабоч\\p{L}*)\\s+экран",
+        "(?:спроектируй|создай|сделай)\\s+плотн\\p{L}*\\s+экран\\s+(?:для\\s+)?(?:персонала|оператора|стаф+а|сотрудник)"
       ]
     },
     {
@@ -94,6 +167,9 @@
       "any": [
         "\\b(?:check|verify|compare)\\s+.{0,70}\\bpreview\\b.{0,45}\\b(?:matches?|with|against|and)\\b.{0,30}\\b(?:published|audience|live)\\b",
         "(?:проверь|сравни|сверь)[\\s,]+.{0,60}(?:предпросмотр|превью).{0,60}(?:опубликованн|гостев|реальн)"
+      ],
+      "conditionAny": [
+        "^(?:check|verify)\\s+if\\s+.{0,35}\\bpreview\\b.{0,38}\\bmatches\\s+(?:the\\s+)?(?:live|published|audience)(?:[- ]facing)?(?:\\s+(?:card|screen|page|version|post|result|view|layout|details?)){0,2}$"
       ]
     },
     {
@@ -103,7 +179,7 @@
         "\\b(?:create|propose|explore)\\s+(?:distinctive\\s+)?visual\\s+directions\\b.{0,40}\\b(?:page|interface|website|app|UI)\\b",
         "(?:переработай|переосмысли|перерисуй)\\s+интерфейс",
         "(?:предложи|создай|исследуй)\\s+визуальные\\s+направления\\s+для\\s+(?:страницы|интерфейса|сайта|приложения)",
-        "(?:собери|создай|разработай)\\s+макет\\s+(?:.{0,30}\\s+)?экрана",
+        "(?:сделай|собери|создай|разработай)\\s+макет\\s+(?:.{0,30}\\s+)?(?:экрана|страницы)",
         "экран\\s+.{0,30}(?:нейрослоп|безлико|шаблонно).{0,40}(?:добавь\\s+характер|переосмысли|переработай)",
         "предложи\\s+(?:две|три|несколько|[2-5])\\s+композици[ию]\\s+(?:.{0,25}\\s+)?экрана",
         "\\b(?:the\\s+)?(?:checkout|login|signup|landing|home)\\s+(?:screen|page)\\s+feels\\s+(?:generic|bland|templated)\\b",
@@ -123,6 +199,14 @@
         "(?:добавь|реализуй)\\s+(?:.{0,25}\\s+)?(?:обработчик|эндпоинт|функциональность)",
         "\\breproduce\\s+.{0,70}?,\\s*fix\\s+it\\b",
         "воспроизведи\\s+.{0,55}(?:ошибку|баг|регрессию)"
+      ]
+    },
+    {
+      "skill": "delete-comment",
+      "any": [
+        "\\b(?:remove|delete|audit|classify|clean up)\\s+(?:(?:all|the|redundant|stale|unnecessary|existing)\\s+){0,3}(?:code|source[- ]code)\\s+comments\\b",
+        "(?:удали|убери|разбери|проверь|классифицируй)\\s+(?:(?:все|лишние|устаревшие|избыточные|существующие)\\s+){0,3}комментарии\\s+(?:из\\s+кода|в\\s+коде)",
+        "\\btake a look at every code comment in\\s"
       ]
     }
   ],

@@ -29,10 +29,16 @@ jobs:
         run: |
           set -euo pipefail
           runner=skills/plan-verification/scripts/verify.mjs
-          if [[ "$EVENT" == pull_request ]]; then
-            node "$runner" run --base "$BASE"
-          else
+          args=()
+          if [[ "$EVENT" != pull_request ]]; then
             # Initial branch push and manual runs can have no previous revision.
             if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then BASE=HEAD; fi
-            node "$runner" run --base "$BASE" --release
+            args+=(--release)
           fi
+          plan=$(node "$runner" plan --base "$BASE" "${args[@]}")
+          if grep -Fqx "[planned] comment-scanner" <<< "$plan"; then
+            python3 -m venv "$RUNNER_TEMP/harness-python"
+            source "$RUNNER_TEMP/harness-python/bin/activate"
+            python3 -m pip install -r skills/delete-comment/scripts/requirements.txt
+          fi
+          node "$runner" run --base "$BASE" "${args[@]}"

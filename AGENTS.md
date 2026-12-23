@@ -1,5 +1,7 @@
 # Maintaining Agent Harness
 
+Follow the [evidence policy](hooks/evidence.md) in all work. Link every factual claim to the exact source you inspected, including verification and deployment reports. Mark unverified claims explicitly.
+
 Each skill lives in skills/<name>/SKILL.md and can be installed independently. Use English for the frontmatter, instructions, examples, bundled scripts, and templates. Keep the README catalog in sync with skill names. Run node --test tests/*.test.mjs from this directory. Test CLI changes from a separate receiving project, including skill directories installed as symlinks.
 
 For each new original skill, write a description that identifies the user's task. Register its English and Russian triggers in `hooks/skill-routing.json` and add a realistic matching request and a close nonmatch to the routing tests. The catalog coverage test checks all original skill directories. Imported skills carry a SOURCE.md and use their upstream descriptions.

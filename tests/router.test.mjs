@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const router = fileURLToPath(new URL('../hooks/skill-router.mjs', import.meta.url));
-const ids = ['agent-brief', 'agent-task', 'agent-decision', 'agent-review', 'agent-handoff', 'solver-discriminator', 'art-direct-interface', 'carry-approved-design', 'design-dense-workflows', 'verify-preview-parity', 'plan-verification'];
+const ids = ['agent-brief', 'agent-task', 'agent-decision', 'agent-review', 'agent-handoff', 'solver-discriminator', 'art-direct-interface', 'carry-approved-design', 'design-dense-workflows', 'verify-preview-parity', 'plan-verification', 'delete-comment', 'extract-design-language', 'refine-design', 'critique-interface', 'harden-interface', 'improve-ui', 'web-design-guidelines'];
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'harness router project '));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -30,6 +30,67 @@ function invoke(root, prompt, { runtime = 'codex', input = {}, env = {} } = {}) 
   return out.stdout ? JSON.parse(out.stdout).hookSpecificOutput : null;
 }
 const cases = {
+  'extract-design-language': [
+    'Extract the design language from these screenshots.',
+    'Derive a visual style from the reference image.',
+    'Изучи визуальный стиль по референсу и собери из него тему.',
+    'Вытащи дизайн-язык из скриншотов.',
+    'Сними стиль с этого референса.',
+    'Разбери референс и перенеси визуальный язык на другой экран.',
+  ],
+  'refine-design': [
+    'Refine the mockup without changing the layout.',
+    'Polish the checkout screen while keeping its composition.',
+    'Доработай макет, сохрани композицию.',
+    'Точечно поправь типографику на экране входа.',
+    'На макете поправь только свет и зерно.',
+    'Поправь макет, не трогай типографику.',
+    'Улучши дизайн карточки товара.',
+    'Проверь интерфейс на соответствие дизайн-системе и исправь расхождения.',
+    '$refine-design. Audit the interface for design system drift and fix it.',
+  ],
+  'critique-interface': [
+    'Critique the checkout flow.',
+    'Review my UI.',
+    'Review the checkout screen.',
+    'Оцени экран входа.',
+    'Проанализируй макет.',
+    'Review the UX of the tablet app.',
+    'Compare the two mockups against the reference.',
+    'Проведи UX-аудит планшета.',
+    'Сделай ревью UX формы бронирования.',
+    'Оцени удобство экрана заказа.',
+    'Сравни две версии дизайна с референсом.',
+  ],
+  'harden-interface': [
+    'Harden the checkout form against double submissions.',
+    'Check the form for network failures and retries.',
+    'Test the profile screen with long strings.',
+    'Проверь, как форма ведёт себя при обрыве связи.',
+    'Проверь форму, если сеть оборвётся во время сохранения.',
+    'Test the signup form if the network drops.',
+    'Check the form for network failures if the connection drops.',
+    'Check the form when the connection drops.',
+    'Do not redesign the interface, just check the form for network failures.',
+    'Не делай редизайн, только проверь форму при потере сети.',
+    'Проверь форму брони при сбое сети и повторной отправке.',
+    'Проверь экран при потере сети.',
+    'Проверь интерфейс на длинных строках.',
+  ],
+  'improve-ui': [
+    'Audit the settings screen for design system drift.',
+    'Audit the interface for design system drift.',
+    'Проверь, где интерфейс расходится с дизайн-системой.',
+    'Найди расхождения с дизайн-системой на экране поиска.',
+  ],
+  'web-design-guidelines': [
+    'Review UI code against the Web Interface Guidelines.',
+    "Audit the interface against Vercel's design guidelines.",
+    'Проверь UI на доступность.',
+    'Check accessibility of the checkout form.',
+    'Проверь код интерфейса по правилам Vercel.',
+    'Сделай ревью доступности формы бронирования.',
+  ],
   'plan-verification': [
     'Plan the required verification checks for these changes.',
     'Plan verification for this change.',
@@ -54,11 +115,14 @@ const cases = {
   'design-dense-workflows': [
     'Optimize the staff queue for repeated operations using realistic populated data.',
     'Design a dense operational screen for frequent tasks.',
+    'Спроектируй плотный экран персонала.',
+    'Сделай плотный экран персонала.',
     'Упрости очередь персонала для повторяющихся операций на заполненных данных.',
     'Спроектируй плотный рабочий экран для ежедневных операций.',
   ],
   'verify-preview-parity': [
     'Check that the announcement preview matches the published card and detail view across themes.',
+    'Check if the preview matches the published card.',
     'Compare the editor preview with the audience card, including crop and schedule.',
     'Проверь, что предпросмотр объявления совпадает с опубликованной карточкой и деталями.',
     'Сравни превью в редакторе с гостевой карточкой, включая кадрирование и расписание.',
@@ -69,9 +133,9 @@ const cases = {
   'agent-review': ['Review this implementation against the acceptance criteria', 'Проверь реализацию по критериям приёмки', 'Perform an independent code review', 'Проведи независимое ревью'],
   'agent-handoff': ['Prepare a session handoff', 'Подготовь передачу сессии', 'Resume the task from the handoff', 'Продолжи задачу по передаче'],
   'solver-discriminator': ['Compare the architecture alternatives', 'Сравни архитектурные варианты', 'Resolve the specification contradiction', 'Разбери противоречие спецификации'],
-  'art-direct-interface': ['Redesign the website interface', 'Переработай интерфейс сайта', 'Create distinctive visual directions for this page', 'Предложи визуальные направления для страницы', 'Собери макет входного экрана', 'Экран выглядит как нейрослоп, добавь характер', 'Предложи две композиции экрана', 'The checkout screen feels generic', 'Build a distinctive festival lineup screen'],
+  'art-direct-interface': ['Redesign the website interface', 'Переработай интерфейс сайта', 'Create distinctive visual directions for this page', 'Предложи визуальные направления для страницы', 'Собери макет входного экрана', 'Сделай макет для входного экрана', 'Экран выглядит как нейрослоп, добавь характер', 'Предложи две композиции экрана', 'The checkout screen feels generic', 'Build a distinctive festival lineup screen'],
 };
-test('specific English and Russian requests route to exactly one installed first-party method', t => {
+test('specific English and Russian requests route to exactly one installed method', t => {
   const root = fixture(t);
   ids.forEach(id => addSkill(root, id));
   for (const [id, prompts] of Object.entries(cases)) {
@@ -262,6 +326,31 @@ test('new design methods ignore near misses and stay distinct from art, tasks an
     'Optimize the API query for faster queue loading.',
     'Generate a preview image for the article.',
     'Проверь расписание фоновых задач.',
+    'Extract the palette from the CSV column.',
+    'Найди промты, которыми я делал дизайн по референсу.',
+    'Изучи стиль кода по референсу.',
+    'Do not refine the mockup.',
+    'Отретушируй фото, сохрани свет.',
+    'Explain how to critique the checkout flow.',
+    'Не проводи UX-аудит планшета.',
+    'Проверь API при потере сети.',
+    'Harden the database against timeouts.',
+    'Сравни две версии документа с референсом.',
+    'Проверь версию дизайн-системы.',
+    'Check the Vercel deployment logs.',
+    'Исправь доступность сервера.',
+    'Check the TypeScript interface definition for long strings.',
+    'Проверь форму при потере сети, если я разрешу.',
+    'Проверь форму, только если сеть пропадёт.',
+    'Проверь форму, если сеть оборвётся и я подтвержу.',
+    'Check the form if the network fails and I approve.',
+    'Check if the preview matches the published card after I approve.',
+    'Check if the preview matches the published card if I approve.',
+    'Test the signup form if I approve the network changes.',
+    'Не проводи UX-аудит планшета и не проверяй доступность формы.',
+    'Review the API interface definition.',
+    'Доработай дизайн-систему.',
+    'Проверь деплой по правилам Vercel.',
     'Скопируй утверждённый текст в документ.',
   ]) assert.equal(invoke(root, prompt), null, prompt);
   for (const [prompt, expected] of [
@@ -326,5 +415,34 @@ test('current-change questions activate only their declared route, not mentioned
   ]) {
     const content = invoke(root, prompt)?.additionalContext ?? '';
     assert.deepEqual([...content.matchAll(/Apply the ([a-z-]+) method\./g)].map(match => match[1]), ['plan-verification'], prompt);
+  }
+});
+
+
+test('comment cleanup routes in both languages without activating discussion or user comments', t => {
+  const root = fixture(t);
+  addSkill(root, 'delete-comment');
+  for (const runtime of ['codex', 'claude']) {
+    for (const prompt of [
+      'Remove redundant code comments from src/billing.',
+      'Audit code comments and move workarounds into issues.',
+      'Please audit source-code comments in src/billing.',
+      'Удали все комментарии в коде src/billing.',
+      'Take a look at every code comment in src/billing.',
+      'Удали лишние комментарии из кода в src/billing.',
+      'Разбери комментарии в коде и перенеси решения в ADR.',
+      '/delete-comment', '$delete-comment', '/agent-harness:delete-comment',
+    ]) {
+      assert.match(invoke(root, prompt, { runtime })?.additionalContext ?? '', /Apply the delete-comment method\./, prompt);
+    }
+    for (const prompt of [
+      'Delete a customer comment on the invoice.',
+      'Удали комментарий пользователя под новостью.',
+      'Explain how to remove redundant code comments.',
+      'Do not remove redundant code comments.',
+      'If I approve, remove redundant code comments.',
+      'What does $delete-comment do?',
+      'Не удаляй комментарии из кода.',
+    ]) assert.equal(invoke(root, prompt, { runtime }), null, prompt);
   }
 });

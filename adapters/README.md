@@ -73,7 +73,7 @@ instructions from matching, actually installed skills as
 call. User instructions and project rules still govern the work; context injection
 does not guarantee that the model follows a method or delegates independently.
 
-The initial routing catalog covers these first-party methods:
+The routing catalog covers these methods.
 
 | Skill | Example request |
 |---|---|
@@ -83,13 +83,27 @@ The initial routing catalog covers these first-party methods:
 | `agent-review` | Perform an independent code review |
 | `agent-handoff` | Prepare a session handoff |
 | `solver-discriminator` | Compare the architecture alternatives |
+| `extract-design-language` | Extract the design language from these screenshots. |
+| `refine-design` | Refine the mockup without changing the layout. |
+| `critique-interface` | Critique the checkout flow. |
+| `harden-interface` | Check the form for network failures and retries. |
+| `improve-ui` | Audit the settings screen for design system drift. |
+| `web-design-guidelines` | Review UI code against the Web Interface Guidelines. |
 | `art-direct-interface` | Build a distinctive festival lineup screen |
 | `carry-approved-design` | Carry the approved design into the working screen without losing its composition. |
 | `design-dense-workflows` | Optimize the staff queue for repeated operations using realistic populated data. |
 | `verify-preview-parity` | Check that the announcement preview matches the published card and detail view across themes. |
 | `plan-verification` | Plan the required verification checks for these changes. |
+| `delete-comment` | Audit code comments in the payments module. |
 
-The design routes serve separate stages: `art-direct-interface` explores a visual
+Use `extract-design-language` to decide what to borrow from a reference and
+`refine-design` to change one part of an existing composition. For an existing UI,
+`critique-interface` follows a user's task and `harden-interface` checks recovery
+and boundary states. The two routed imports serve narrower requests.
+`improve-ui` investigates drift from local design rules without changing product
+code. `web-design-guidelines` checks code against the bundled Vercel guidelines.
+
+For new layouts, `art-direct-interface` explores a visual
 direction, `carry-approved-design` preserves an already approved composition during
 implementation, `design-dense-workflows` improves repeated operational work on
 populated screens, and `verify-preview-parity` compares an editor preview with its
@@ -101,6 +115,8 @@ adds risk-driven coverage. Its bundled CLI is separate from the prompt router:
 routing instructions does not run checks or enforce their results. It can also be
 used without adapters. The verification policy belongs to the receiving repository;
 failures, skipped checks, and blocked prerequisites must not be reported as passes.
+
+The [matcher](../hooks/skill-intents.mjs) preserves action order and applies negation before reading installed skills. An explicit skill mentioned as an alternative to avoid is skipped. A question can request a check plan only when the catalog explicitly allows that wording. A request to simulate a network failure or check whether a preview matches a published result uses a narrow scenario rule. Conditional approval still prevents routing.
 
 English and Russian intent patterns are explicit in
 [skill-routing.json](../hooks/skill-routing.json). Routing is conservative: generic

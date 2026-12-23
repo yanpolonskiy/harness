@@ -3,10 +3,10 @@ import { readFileSync, readdirSync, statSync, openSync, readSync, closeSync } fr
 import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { canonical, requestedSkills, pick } from './skill-intents.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const readJSON = file => JSON.parse(readFileSync(file, 'utf8'));
-const canonical = name => name.split(':').at(-1);
 function availableSkills(root, runtime, requested, namespace) {
   const roots = [];
   if (runtime === 'plugin') {
@@ -59,68 +59,6 @@ function availableSkills(root, runtime, requested, namespace) {
   }
   return installed;
 }
-const prohibited = /(?:^|\s)(?:do not\s|don’t\s|don't\s|never\s|не\s+(?:используй|применяй|меняй|исправляй|перерабатывай|делай|запускай|вызывай|трогай|надо|нужно)(?:\s|$))/iu;
-function requestedSkills(prompt, catalog) {
-  // Match intent before touching skill directories. Keep condition/prohibition
-  // scope intact; action order comes from match offsets, not catalog order.
-  const plain = prompt.replace(/```[\s\S]*?```|"[^"\n]*"|«[^»]*»/g, ' ')
-    .replace(/`([^`]*)`/g, (_, content) => /^[$/](?:[a-z0-9_-]+:)?[a-z0-9_-]+$/i.test(content) ? content : ' ');
-  const known = new Set(catalog.routes.map(route => route.skill));
-  const namespace = catalog.namespace ?? 'agent-harness';
-  return plain.split(/[.!?;\n]+/).flatMap(sentence => {
-    const leading = sentence.trim().replace(/^(?:(?:please|could you|can you|would you|will you|мог бы ты|можешь|можете|пожалуйста)[,\s]+)+/iu, '');
-    const explanatory = /^(?:what|which|why|how|explain|describe|что|какие|почему|как|объясни|объяснить|расскажи|переведи|translate)(?:\s|:)/iu.test(leading);
-    // Only catalog-declared, current-change questions can bypass the explanation
-    // guard. Other methods and explicit skill mentions remain excluded here.
-    const questionRoutes = new Set(explanatory ? catalog.routes.filter(route =>
-      (route.questionAny ?? []).some(pattern => new RegExp(pattern, 'iu').test(leading))).map(route => route.skill) : []);
-    if ((explanatory && questionRoutes.size === 0) ||
-      /(?:^|\s|,)(?:if|unless|если)(?:\s|,)/iu.test(leading) || /^(?:when|когда)(?:\s|,)/iu.test(leading) ||
-      /(?:\bonly if\b|только если)/iu.test(leading) ||
-      (prohibited.test(leading) && prohibited.exec(leading).index === 0)) return [];
-    const clauses = prohibited.test(sentence) ? sentence.split(',') : [sentence];
-    return clauses.flatMap(clause => {
-      const prohibition = prohibited.exec(clause);
-      if (prohibition) clause = clause.slice(0, prohibition.index);
-      const explicitTokens = explanatory ? [] : [...clause.matchAll(/(?:^|\s)[$/]((?:[a-z0-9_-]+:)?[a-z0-9_-]+)(?=$|\s|[,.:!?])/gi)];
-      const foreign = new Set(explicitTokens.filter(match => match[1].includes(':') && !match[1].startsWith(namespace + ':')).map(match => canonical(match[1])));
-      // Contrast markers exclude only the following explicit skill token. They
-      // do not suppress a later positive action such as 'then prepare a handoff'.
-      const contrasted = match => /(?:^|\s)(?:instead\s+of|rather\s+than|not|вместо|а\s+не)\s*$/iu.test(clause.slice(0, match.index));
-      const matches = explicitTokens.filter(match => !contrasted(match) && known.has(canonical(match[1])) &&
-        (!match[1].includes(':') || match[1].startsWith(namespace + ':')))
-        .map(match => ({ index: match.index, priority: -1, skill: canonical(match[1]) }));
-      catalog.routes.forEach((route, priority) => {
-        if ((explanatory && !questionRoutes.has(route.skill)) || foreign.has(route.skill) || (route.exclude ?? []).some(pattern => new RegExp(pattern, 'iu').test(clause))) return;
-        for (const pattern of [...route.any, ...(explanatory ? route.questionAny ?? [] : [])]) {
-          for (const match of clause.matchAll(new RegExp(pattern, 'giu'))) {
-            if (/(?:^|\s)не\s+$/iu.test(clause.slice(0, match.index))) continue;
-            matches.push({ index: match.index, priority, skill: route.skill });
-          }
-        }
-      });
-      matches.sort((a, b) => a.index - b.index || a.priority - b.priority);
-      const groups = [];
-      for (const match of matches) {
-        const last = groups.at(-1);
-        if (last?.index === match.index) last.choices.push(match.skill);
-        else groups.push({ index: match.index, explicit: false, choices: [match.skill] });
-      }
-      return groups;
-    });
-  });
-}
-function pick(requested, installed) {
-  const result = [];
-  for (const group of requested) {
-    const available = group.choices.filter(id => installed.has(id));
-    for (const id of group.explicit ? available : available.slice(0, 1)) {
-      if (!result.includes(id)) result.push(id);
-    }
-  }
-  return result;
-}
-
 // Invalid prompt-routing input never blocks a user prompt or echoes its contents.
 try {
   const runtime = process.argv[2];
@@ -131,7 +69,7 @@ try {
     if (catalog.version !== 1 || !Array.isArray(catalog.routes)) throw new Error('Invalid route catalog');
     for (const route of catalog.routes) {
       if (!/^[a-z0-9-]+$/.test(route.skill) || !Array.isArray(route.any)) throw new Error('Invalid route');
-      for (const pattern of [...route.any, ...(route.exclude ?? []), ...(route.questionAny ?? [])]) new RegExp(pattern, 'iu');
+      for (const pattern of [...route.any, ...(route.exclude ?? []), ...(route.questionAny ?? []), ...(route.conditionAny ?? [])]) new RegExp(pattern, 'iu');
     }
     const requested = requestedSkills(input.prompt, catalog);
     if (requested.length) {

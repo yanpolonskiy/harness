@@ -23,3 +23,8 @@ The [verification skill](../skills/plan-verification/SKILL.md), its CLI, the [ha
 | CI and release evidence | The included CI job verifies this repository. A downstream release workflow can also bind candidate revision and artifact digest to profile, required layers, outcomes, and runner. Publish only after all required stages pass for that candidate. An optional local pre-push hook can show the same failure earlier. | A passing result for commit A cannot release commit B. A skipped browser check or failed final stage leaves the release incomplete. |
 
 For a small Python/React repository this can start with one page mapping `ruff`, `pytest`, frontend typechecking and a Playwright smoke test to local and release profiles. Reuse those commands in CI. A schema change can run the client generator, compare outputs, then run backend contract tests and the consuming UI path. Implement function-level coverage collection only if package-level selection is materially too slow.
+
+
+## Opt-in verification receipts
+
+To record committed candidate evidence, use `run --base <ref> --release --receipt <unused-absolute-path-outside-worktree>`, then `verify-receipt --base <ref> --release --receipt <same-path>`. A receipt requires a clean committed tree. For checks requiring proof of actual test execution, set `requireTests: true` and provide an observed test-count report at the `AGENT_HARNESS_CHECK_REPORT` path. See the [skill](../skills/plan-verification/SKILL.md) for precise requirements. Receipt creation is local and unsigned; it is not an attestation or permission to deploy.

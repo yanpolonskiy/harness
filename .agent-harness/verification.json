@@ -3,25 +3,82 @@
   "checks": {
     "suite": {
       "purpose": "Exercise independent skill installation, runtime adapters, routing and verification policy.",
-      "command": ["node", "scripts/required-tests.mjs"]
+      "command": [
+        "node",
+        "scripts/required-tests.mjs"
+      ],
+      "requireTests": true
+    },
+    "comment-scanner": {
+      "purpose": "Exercise staged Git changes, lexical coverage and protected comments in isolated repositories.",
+      "command": [
+        "python3",
+        "-B",
+        "skills/delete-comment/scripts/test_comments.py"
+      ]
     },
     "distribution-smoke": {
       "purpose": "Load the published plugin layout and run its verification skill in an unrelated repository.",
-      "command": ["node", "scripts/smoke-distribution.mjs"]
+      "command": [
+        "node",
+        "scripts/smoke-distribution.mjs"
+      ]
+    },
+    "catalog": {
+      "purpose": "Validate complete managed skill inventory against source bytes.",
+      "command": [
+        "node",
+        "scripts/catalog.mjs",
+        "validate"
+      ]
     }
   },
-  "baseline": ["suite"],
+  "baseline": [
+    "suite",
+    "catalog"
+  ],
   "changes": [
     {
+      "name": "Comment audit skill",
+      "paths": [
+        "skills/delete-comment/"
+      ],
+      "required": [
+        "comment-scanner"
+      ]
+    },
+    {
       "name": "Package, hooks or CLI",
-      "paths": ["skills/", "adapters/", "hooks/", "scripts/", ".github/", ".claude-plugin/", ".cursor-plugin/"],
-      "required": ["distribution-smoke"]
+      "paths": [
+        "skills/",
+        "adapters/",
+        "hooks/",
+        "scripts/",
+        ".github/",
+        ".claude-plugin/",
+        ".cursor-plugin/",
+        "catalog/"
+      ],
+      "required": [
+        "distribution-smoke"
+      ]
     },
     {
       "name": "Maintenance and docs",
-      "paths": ["tests/", "docs/", "AGENTS.md", "README.md", "CLAUDE.md"],
-      "required": ["suite"]
+      "paths": [
+        "tests/",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        "CLAUDE.md"
+      ],
+      "required": [
+        "suite"
+      ]
     }
   ],
-  "release": ["distribution-smoke"]
+  "release": [
+    "distribution-smoke",
+    "comment-scanner"
+  ]
 }

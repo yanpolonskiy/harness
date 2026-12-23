@@ -7,21 +7,7 @@
 
 ## Provenance and version limits
 
-Imported the verified project copy, including README, LICENSE and all three
-example maps. Every imported file was compared byte for byte with the locally
-installed user-story-mapping skill. The installation lock records:
-
-- source: `tomershahar/user-story-mapping-skill`
-- source URL: `https://github.com/tomershahar/user-story-mapping-skill.git`
-- skill path: `SKILL.md`
-- installed folder hash: `e2f66981c3a2b6c96218fe46ae1f2b85fc7c611d`
-- installation date: `2026-09-28T06:51:42.439Z`
-
-The folder hash is installation metadata, **not an upstream commit SHA**.
-An upstream commit for this snapshot is unknown; the source links use the moving
-main branch and may change. The local installation also has a docs/plans directory
-that was not present in the project copy and is not included here. No Tengu commit
-is represented as an upstream revision.
+This distribution retains README, LICENSE and all three examples. The upstream commit for this snapshot is unknown; source links use the moving main branch and may change.
 
 ## Local differences
 

@@ -79,6 +79,10 @@ A successful aggregate exit requires every required command to have actually pas
 
 **Trust boundary:** the runner observes process results. A wrapper that exits zero after missing dependencies, inner skips, ignored failures, or an empty test selection can misreport success. Audit command behavior when registering it: missing services, disabled suites, absent generated artifacts, and failed inner commands must produce nonzero exits. Test fixtures can prove that behavior; logs saying “skipped” inside a zero-exit command are not enforced automatically by the runner.
 
+When admitting a committed candidate, run `run --base <integration-ref> --receipt <unused-absolute-path-outside-worktree>`, with `--release` if required. Validate the evidence with `verify-receipt --base <same-ref> --receipt <same-path>` and identical profile/additions. Receipt creation and validation require a clean committed tree and bind the receipt to the exact candidate SHA/tree, comparison commit, changed paths, policy and runner digests, selected commands, and outcomes. Dirty worktree runs without a receipt remain supported for development, but cannot supply candidate-bound evidence. The receipt is local unsigned evidence, not an attestation; review/protect the policy, runner and evidence file independently.
+
+For checks that must demonstrate test execution rather than only process exit, set `requireTests: true` in their check definition. The check wrapper must write a fresh JSON result to the file indicated by `AGENT_HARNESS_CHECK_REPORT`, with nonnegative integer `passed`, `failed`, and `skipped` counts obtained from the actual test runner. Zero passed tests, any failures/skips, invalid/missing report or nonzero exit cannot produce a passing result. This does not independently validate a dishonest wrapper.
+
 Keep the checked inputs stable during execution. After changing code, policy, or generated files, update the plan and rerun the requirements affected by the new inputs. Record what version each result applies to.
 
 ## Example: a persistence-backed endpoint

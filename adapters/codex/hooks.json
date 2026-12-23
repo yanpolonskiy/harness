@@ -40,6 +40,14 @@
             "additionalContextLimit": 0
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && node \".codex/agent-harness/evidence.mjs\""
+          }
+        ]
       }
     ]
   }

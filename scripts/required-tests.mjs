@@ -1,5 +1,5 @@
 // Node can mark an empty test file as a passing file-level test. Require real per-file scenarios.
-import { readdirSync } from 'node:fs';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { run } from 'node:test';
@@ -29,4 +29,11 @@ if (!totals?.success || files.length === 0 || empty.length > 0) {
 } else if (totals.counts.skipped > 0 || totals.counts.todo > 0) {
   console.error('Required suite contains skipped or unfinished tests.');
   process.exitCode = 77;
+}
+
+// Optional verification runner contract. Do not invent counts if the run never completed.
+const report = process.env.AGENT_HARNESS_CHECK_REPORT;
+if (report && totals?.counts) {
+  const { passed, failed, skipped, todo } = totals.counts;
+  writeFileSync(report, JSON.stringify({ passed, failed, skipped: skipped + todo }) + '\n', { flag: 'wx' });
 }

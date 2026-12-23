@@ -43,4 +43,4 @@ Name the symptom, the smallest change that addresses it, and the decision worth 
 
 For a concept, deliver the chosen reading order and its tradeoff. For an implementation or correction, show the affected viewports and states and identify any unverified behavior.
 
-See the [bicycle repair example](references/worked-example.md) for two compositions on identical data. The [design examples](references/sources.md) describe how a prototype changed during implementation.
+See the [bicycle repair example](references/worked-example.md) for two compositions on identical data. The [source notes](references/sources.md) link the original briefs, mockups and revisions.
