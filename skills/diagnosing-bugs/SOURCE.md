@@ -12,7 +12,9 @@
 The complete directory at the pinned revision was copied from a local Git object
 store, including every reference, script and agent metadata file. Added this
 source record, the repository license, and a standalone-use note in SKILL.md.
-No upstream content was removed or rewritten.
+The standalone import was subsequently hardened with diagnostic evidence redaction,
+a red-capable mutation proof requirement, and a redaction reminder in the HITL
+template. These are local adaptations of the workflow, not upstream claims.
 
 ## Independent installation
 

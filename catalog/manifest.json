@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-catalog.1",
-  "sourceRevision": "54115c601a9062701a12bf2cf0182c9c460c2db6",
+  "version": "0.6.0-catalog.2",
+  "sourceRevision": "490efe35285a2684592c07c5660de2e25f16f414",
   "runtimes": {
     "codex": {
       "directory": ".agents/skills",
@@ -452,7 +452,7 @@
         },
         {
           "path": "scripts/comments.py",
-          "blobSha": "523a06e9b109071240a4eb569cd1a78c8a8df465"
+          "blobSha": "441923c302ae45ee2374c109d6adbbcc572a9d0a"
         },
         {
           "path": "scripts/requirements.txt",
@@ -460,7 +460,7 @@
         },
         {
           "path": "scripts/test_comments.py",
-          "blobSha": "e907a837e2dd2d59219f7718ddeac4722d61448b"
+          "blobSha": "82a19e78c7b596236b4f55b71901fafe5364166d"
         }
       ],
       "aliases": []
@@ -496,11 +496,11 @@
         },
         {
           "path": "SKILL.md",
-          "blobSha": "9c68e1373b724bca7e2a3f46645eee421cc4b989"
+          "blobSha": "2784243fa129464d3b6698da444d91902298f628"
         },
         {
           "path": "SOURCE.md",
-          "blobSha": "30af46134f65d7b6f6f18d94c3fab743a37ae22f"
+          "blobSha": "f009bd25cbce773264a9289e8c665239f0b93588"
         },
         {
           "path": "agents/openai.yaml",
@@ -508,7 +508,7 @@
         },
         {
           "path": "scripts/hitl-loop.template.sh",
-          "blobSha": "40afc4652f6f52fc117b2b00e1fa65fcec235838"
+          "blobSha": "03bc8acd702dd1bc5d55f49fcca3cbdab019c436"
         }
       ],
       "aliases": []

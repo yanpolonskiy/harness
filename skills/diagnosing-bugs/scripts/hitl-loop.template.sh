@@ -11,6 +11,7 @@
 #   capture VAR "<question>"      → show question, read response into VAR
 #
 # At the end, captured values are printed as KEY=VALUE for the agent to parse.
+# Enter only redacted, non-sensitive output. Never enter passwords, tokens, cookies or personal data.
 
 set -euo pipefail
 
@@ -32,7 +33,7 @@ step "Open the app at http://localhost:3000 and sign in."
 
 capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
 
-capture ERROR_MSG "Paste the error message (or 'none'):"
+capture ERROR_MSG "Enter the redacted error message (or 'none'):"
 
 # --- edit above ---------------------------------------------------------
 

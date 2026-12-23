@@ -1,6 +1,6 @@
 # Managed catalog pilot
 
-The catalog is a read-only inventory and planning layer. The planner itself does not install plugins, change prompt routing or run verification. Version 0.6.0-catalog.1 identifies this catalog snapshot, **not** a new published plugin release. `catalog/manifest.json` records every file in every current skill, pinned Git blob SHA, public baseline revision and provenance reference. The upstream references and license files are required; harness-authored entries have no declared license. Null source revisions indicate a source note without an independently pinned upstream commit, or harness-authored content; exact distributed bytes are still pinned by each file hash.
+The catalog is a read-only inventory and planning layer. The planner itself does not install plugins, change prompt routing or run verification. Version 0.6.0-catalog.2 identifies this catalog snapshot, **not** a new published plugin release. `catalog/manifest.json` records every file in every current skill, pinned Git blob SHA, public baseline revision and provenance reference. The upstream references and license files are required; harness-authored entries have no declared license. Null source revisions indicate a source note without an independently pinned upstream commit, or harness-authored content; exact distributed bytes are still pinned by each file hash.
 
 ## Receiving project
 
@@ -9,7 +9,7 @@ Write `.agent-harness/profile.json` in a receiving project's root (example below
 ```json
 {
   "schemaVersion": 1,
-  "catalogVersion": "0.6.0-catalog.1",
+  "catalogVersion": "0.6.0-catalog.2",
   "runtime": "codex",
   "packs": ["core"],
   "skills": ["benchmark-checklist"]
