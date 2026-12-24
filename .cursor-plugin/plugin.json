@@ -1,6 +1,6 @@
 {
   "name": "agent-harness",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Portable engineering workflows, versioned skill profiles, design and verification for coding agents",
   "author": {
     "name": "yanpolonskiy"

@@ -34,8 +34,11 @@ for (const kind of ['codex', 'claude']) {
       ? ['spawn_agent', 'collaboration.spawn_agent', 'followup_task', 'collaboration.followup_task']
       : ['Agent', 'Task'];
     const matcher = new RegExp(`^(?:${entry.matcher})$`);
+    for (const name of tools) assert.ok(matcher.test(name), name);
+    // Codex 0.177.4 matches the suffix, then sends a namespace without a separator.
+    if (kind === 'codex') tools.push('collaborationspawn_agent', 'collaborationfollowup_task');
     for (const tool_name of tools) {
-      assert.ok(matcher.test(tool_name), tool_name);
+      assert.match(tool_name, new RegExp(entry.matcher));
       const denied = invoke(root, entry.hooks[0].command, {
         hook_event_name: 'PreToolUse', tool_name,
         tool_input: { [kind === 'codex' ? 'message' : 'prompt']: 'Read work/briefs/task.md' },
@@ -165,3 +168,42 @@ for (const kind of ['codex', 'claude']) {
     assert.doesNotMatch(contexts[0], /Installed skill:/);
   });
 }
+
+test('Codex opaque messages require one verified brief per session, operation and recipient', t => {
+  const root = fixture(t);
+  assert.equal(install('codex', root).status, 0);
+  const script = join(root, '.codex/agent-harness/agent-gate.mjs');
+  const command = readConfig('codex', root).hooks.PreToolUse[0].hooks[0].command;
+  const ref = 'work/briefs/test.md';
+  mkdirSync(join(root, 'work/briefs'), { recursive: true });
+  mkdirSync(join(root, 'work/context'));
+  writeFileSync(join(root, ref), 'Context: work/context/test.md\n');
+  const prepare = (op, target, brief = ref) => spawnSync(process.execPath,
+    [script, '--prepare', op, target, brief],
+    { cwd: root, env: { ...process.env, CODEX_THREAD_ID: 'test-thread' }, encoding: 'utf8' });
+  const call = (op, name, session = 'test-thread', message = '<opaque>') => invoke(root, command, {
+    hook_event_name: 'PreToolUse', session_id: session, tool_name: 'collaboration' + op,
+    tool_input: { [op === 'spawn_agent' ? 'task_name' : 'target']: name, message },
+  });
+  assert.equal(prepare('spawn_agent', 'test').status, 2);
+  writeFileSync(join(root, 'work/context/test.md'), '# Context');
+  for (const [op, target] of [['spawn_agent', 'test'], ['followup_task', '/root/test']]) {
+    assert.equal(call(op, target).status, 2);
+    const ready = prepare(op, target);
+    assert.equal(ready.status, 0, ready.stderr);
+    assert.equal(call(op, target, 'other').status, 2);
+    assert.equal(call(op, 'other').status, 2);
+    assert.equal(call(op === 'spawn_agent' ? 'followup_task' : 'spawn_agent', target).status, 2);
+    assert.equal(call(op, target).status, 0);
+    assert.equal(call(op, target).status, 2);
+    assert.equal(prepare(op, target).status, 0);
+    assert.equal(call(op, target, 'test-thread', 'work/briefs/missing.md').status, 2);
+    assert.equal(call(op, target).status, 2);
+    assert.equal(prepare(op, target).status, 0);
+    assert.equal(prepare(op, target, 'work/briefs/missing.md').status, 2);
+    assert.equal(call(op, target).status, 2);
+  }
+  assert.equal(prepare('spawn_agent', 'test').status, 0);
+  rmSync(join(root, 'work/context/test.md'));
+  assert.equal(call('spawn_agent', 'test').status, 2);
+});

@@ -1,6 +1,6 @@
 # Skill catalog
 
-95 canonical skills in 10 packs, 44 compatibility aliases. Catalog `0.8.0-catalog.1`.
+95 canonical skills in 10 packs, 44 compatibility aliases. Catalog `0.8.1-catalog.1`.
 
 Use a profile or select skills individually. A pack is a selection of directories, not a requirement to load all instructions into every model prompt. Aliases resolve in the catalog; use canonical names for runtime invocation unless the receiving runtime has an explicit alias mechanism.
 

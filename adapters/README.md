@@ -27,7 +27,7 @@ Do not replace an existing TOML file or add a second `[agents]` table.
 | Runtime | Event | Tools or result |
 |---|---|---|
 | Codex and Claude Code | `UserPromptSubmit` | Add matching installed skill instructions to model context |
-| Codex | `PreToolUse` | `spawn_agent`, `collaboration.spawn_agent`, `followup_task`, `collaboration.followup_task` |
+| Codex | `PreToolUse` | `spawn_agent`, `collaboration.spawn_agent`, `followup_task`, `collaboration.followup_task`, `collaborationspawn_agent`, `collaborationfollowup_task` |
 | Codex | `SubagentStart`, `SubagentStop` | Append metadata to `work/codex-agents.jsonl` |
 | Claude Code | `PreToolUse` | `Agent`, legacy `Task` |
 
@@ -250,3 +250,7 @@ adapter are alternative activation paths: avoid enabling both for the same route
 or context may be injected twice. Tests run actual hook commands in temporary
 receiving Git repositories; they establish executable behavior and JSON shape,
 not automatic interception or instruction compliance in every hosted app.
+
+### Codex with opaque delegation messages
+
+Codex CLI 0.177.4 can send the tool namespace without a separator and hide the message. Follow [the per-call preparation procedure](../skills/agent-brief/SKILL.md) before delegating. The hook consumes a short-lived record in the project work directory keyed by the session, action and exact recipient. It stores a relative brief path only. Preparation requires the Codex thread environment and a writable work directory. Plaintext hooks still check every visible brief reference. After upgrades, refresh the installed gate as well as the managed skill. Back up the old script and compare it with its pinned source before replacing an unmodified copy through the installer.

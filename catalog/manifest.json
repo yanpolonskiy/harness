@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.0-catalog.1",
-  "sourceRevision": "d43190b5aa87b338873c3b97f99caea6fd67067a",
+  "version": "0.8.1-catalog.1",
+  "sourceRevision": "a131b5f91d1b3a768a9b67c349b9c6bb883f3b7b",
   "runtimes": {
     "codex": {
       "directory": ".agents/skills",
@@ -171,11 +171,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "blobSha": "bc485d43b90402777578e0905a23b3364cbe2dd7"
+          "blobSha": "382e8630e620d3f3997356f02a2223b8a2af6e98"
         },
         {
           "path": "scripts/agent-gate.mjs",
-          "blobSha": "764d99520b2ab3e698f810c400a42c2c10dd8034"
+          "blobSha": "9e3144754ef2ebcb26fcc7d1f214520b82c8d170"
         }
       ],
       "aliases": []

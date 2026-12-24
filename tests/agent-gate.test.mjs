@@ -108,7 +108,7 @@ test('run: rejects malformed JSON', () => {
   assert.match(out.stderr, /agent-gate/);
 });
 
-for (const tool_name of ['spawn_agent', 'collaboration.spawn_agent']) {
+for (const tool_name of ['spawn_agent', 'collaboration.spawn_agent', 'collaborationspawn_agent']) {
   test(`${tool_name}: worker/reviewer require brief in message`, () => {
     for (const agent_type of ['worker', 'code-reviewer', 'default']) {
       assert.equal(checkLaunch({ tool_name, cwd: ROOT, tool_input: { agent_type, message: 'do work' } }, deps).ok, false);
@@ -121,7 +121,7 @@ for (const tool_name of ['spawn_agent', 'collaboration.spawn_agent']) {
 // Follow-up is a real launch boundary: existing spawn cases never exercised its
 // target/message payload. Missing briefs/packages must refuse with exit 2;
 // healthy contextual follow-up must pass through the same production run API.
-for (const tool_name of ['followup_task', 'collaboration.followup_task']) {
+for (const tool_name of ['followup_task', 'collaboration.followup_task', 'collaborationfollowup_task']) {
   test(`${tool_name}: contextual follow-up requires a brief and an existing package`, () => {
     const input = (message) => ({
       hook_event_name: 'PreToolUse',

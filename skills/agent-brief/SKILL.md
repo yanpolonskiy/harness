@@ -37,3 +37,12 @@ For an independent review, use the exact line `Context: none, reviewer`. Include
 Without a CLI argument, the same script accepts a hook event as JSON on standard input. Optional runtime integrations live in `adapters/` in the distribution repository. This skill works without them and does not register hooks.
 
 If the receiving project specifies another packet header, path, reviewer exception or preflight command, use its native format and gate throughout. Never run this example gate in place of a stricter local policy.
+
+For Codex hooks with opaque messages, run the installed gate from the project root in the same Codex thread immediately before each call. Use the exact task name for a launch or the exact target for a follow-up. Include the same brief path in the assignment. For example, run each line only when ready for the corresponding call.
+
+```sh
+node .codex/agent-harness/agent-gate.mjs --prepare spawn_agent export work/briefs/export.md
+node .codex/agent-harness/agent-gate.mjs --prepare followup_task /root/export work/briefs/export.md
+```
+
+A successful preparation binds one brief to one call for up to 60 seconds. Wait for the previous call to finish before preparing the same recipient again. The hook rechecks the brief and its context. With an opaque message it cannot compare the assignment text with the brief. If the project provides its own gate, use that gate for both steps.
